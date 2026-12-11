@@ -652,7 +652,8 @@ html[dir="ltr"] .pcard h3 { text-align: left; }
 /* ---------- the comparison table reads like prose, only the output is mono ---------- */
 table.tbl.cmp { font-family: var(--sans); font-size: 14px; direction: rtl; }
 table.tbl.cmp th { font-size: 12.5px; }
-table.tbl.cmp th, table.tbl.cmp td { padding: 10px 14px; }
+table.tbl.cmp th, table.tbl.cmp td { padding: 10px 14px; text-align: center; }
+table.tbl.cmp th:first-child, table.tbl.cmp td:first-child { text-align: start; }
 table.tbl.cmp td.mono-cell { font-family: var(--mono); font-size: 12.5px; direction: ltr; color: var(--ink-2); }
 
 /* ---------- the bar at the top stays with you while the page scrolls ---------- */

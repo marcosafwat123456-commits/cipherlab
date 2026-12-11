@@ -57,7 +57,6 @@
     var text = H.ta('', 'mono', 2);
     text.placeholder = H.state.lang === 'ar' ? 'اكتب النص هنا' : 'Type your text here';
     var tableBox = el('div');
-    var barsBox = el('div');
 
     function runOne(id, value) {
       var t0 = CL.now(), out = '', err = null;
@@ -81,16 +80,13 @@
         tableBox.appendChild(el('p', { class: 'small dim', style: 'margin:0', text: H.state.lang === 'ar'
           ? 'اكتب نص في الخانة فوق، والجدول هيتغير معاك.'
           : 'Type some text in the box above and the table fills in.' }));
-        UI.clear(barsBox);
         resultLabel.style.display = 'none';
-        speedBox.style.display = 'none';
         return;
       }
       resultLabel.style.display = '';
-      speedBox.style.display = '';
       /* warm up the JIT so the first measured algorithm is not penalised */
       window.ALGOS.forEach(function (a) { runOne(a.id, value.slice(0, 8)); });
-      var rows = [], bars = [];
+      var rows = [];
       window.ALGOS.forEach(function (a) {
         var r = runOne(a.id, value);
         rows.push([
@@ -99,27 +95,19 @@
           UI.ms(r.ms),
           L(a.statusLabel)
         ]);
-        bars.push({ label: a.name, value: Math.max(0.05, r.ms), text: UI.ms(r.ms) });
       });
       UI.clear(tableBox);
       tableBox.appendChild(UI.table(
-        [d.tableAlgo, d.tableOut, d.tableTime, d.tableStatus],
+        ['Algorithm', 'Output', 'Time', 'Safe'],
         rows,
         '',
         { cls: 'cmp', mono: [1] }
       ));
-      UI.clear(barsBox);
-      barsBox.appendChild(UI.bars(bars));
     }
 
     var resultLabel = el('div', { class: 'small dim', style: 'margin:16px 0 8px', text: H.state.lang === 'ar'
       ? 'النتيجة: نفس النص بالسبع خوارزميات'
       : 'Result: the same text through all seven' });
-    var speedBox = el('div', null, [
-      el('h2', { class: 'section-title', text: H.state.lang === 'ar' ? 'وقت التشفير' : 'Encryption time' }),
-      H.panel(null, null, [barsBox, el('div', { class: 'small dim', style: 'margin-top:10px', text: d.speedSub })])
-    ]);
-
     var debounce = null;
     text.addEventListener('input', function () {
       clearTimeout(debounce);
@@ -140,8 +128,7 @@
         el('div', { class: 'spacer' }),
         resultLabel,
         tableBox
-      ]),
-      speedBox
+      ])
     ]);
     setTimeout(run, 0);
     return node;
