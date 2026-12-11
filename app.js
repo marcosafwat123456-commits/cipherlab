@@ -171,18 +171,29 @@
   function algoPage(algo) {
     var traceBox = UI.el('div', { class: 'trace' });
     var ctl = CONTROLS[algo.controls](algo, traceBox);
+    var ar = state.lang === 'ar';
 
-    var head = UI.el('div', null, [
-      UI.el('div', { class: 'crumbs' }, [UI.el('a', { href: '#/home', text: t('allAlgos') })]),
-      UI.el('h1', { class: 'title' }, [
-        UI.el('span', { text: algo.ar }),
-        UI.el('span', { class: 'en', text: algo.name })
+    var rail = UI.el('aside', { class: 'rail' }, [
+      UI.el('h1', { text: algo.ar }),
+      UI.el('div', { class: 'en', text: algo.name }),
+      UI.el('p', { class: 'desc', text: L(algo.lede) }),
+      UI.el('dl', { class: 'meta' }, [
+        UI.el('dt', { text: ar ? 'النوع' : 'Type' }),
+        UI.el('dd', { text: L(algo.type) }),
+        UI.el('dt', { text: ar ? 'المفتاح' : 'Key' }),
+        UI.el('dd', { text: L(algo.keyspace) }),
+        UI.el('dt', { text: ar ? 'الحالة' : 'Status' }),
+        UI.el('dd', { text: L(algo.statusLabel) }),
+        UI.el('dt', { text: ar ? 'السنة' : 'Year' }),
+        UI.el('dd', { text: algo.era })
       ]),
-      UI.el('p', { class: 'lede', text: L(algo.lede) }),
-      UI.el('p', { class: 'note', text: L(algo.statusLabel) + ' · ' + L(algo.keyspace) + ' · ' + algo.era })
+      UI.el('div', { class: 'quote' }, [
+        UI.el('span', { class: 'k', text: ar ? 'السطر اللي تحفظه' : 'One line to keep' }),
+        UI.el('span', { text: L(algo.memorize) })
+      ])
     ]);
 
-    var depth = UI.el('div', { style: 'margin-top:44px' }, [
+    var depth = UI.el('div', { style: 'margin-top:34px' }, [
       UI.el('details', { class: 'block' }, [
         UI.el('summary', { text: t('trace') }),
         UI.el('div', { class: 'inner' }, [traceBox])
@@ -194,10 +205,6 @@
       UI.el('details', { class: 'block' }, [
         UI.el('summary', { text: t('defend') }),
         UI.el('div', { class: 'inner' }, [
-          UI.el('div', { class: 'memorize' }, [
-            UI.el('span', { class: 'lbl', text: t('memorize') }),
-            UI.el('span', { text: L(algo.memorize) })
-          ]),
           UI.el('div', { class: 'qa' }, L(algo.defence).map(function (q) {
             return UI.el('div', { class: 'q' }, [
               UI.el('div', { class: 'ask', text: q.q }),
@@ -208,7 +215,10 @@
       ])
     ]);
 
-    var node = UI.el('div', null, [head, UI.el('div', { style: 'margin-top:26px' }, [ctl.node]), depth]);
+    var node = UI.el('div', null, [
+      UI.el('div', { class: 'crumbs' }, [UI.el('a', { href: '#/home', text: t('allAlgos') })]),
+      UI.el('div', { class: 'lab' }, [rail, UI.el('div', { class: 'main' }, [ctl.node, depth])])
+    ]);
     setTimeout(function () { if (ctl.autorun) ctl.autorun(); }, 0);
     return node;
   }
@@ -492,38 +502,53 @@
 
   /* ---------------- home ---------------- */
 
+  var SAMPLES = {
+    caesar: 'A → D', playfair: '5 × 5', hill: 'K · P mod 26',
+    des: '16 rounds', rsa: 'm^e mod n', aes: '4 × 4 state', hash: '256 bit'
+  };
+
+  function algoCard(a) {
+    return UI.el('a', { class: 'algo-card', href: '#/' + a.id }, [
+      UI.el('div', { class: 'top' }, [
+        UI.el('span', { class: 'num', text: a.num }),
+        UI.el('span', { class: 'name', text: a.ar }),
+        UI.el('span', { class: 'en', text: a.name })
+      ]),
+      UI.el('p', { class: 'desc', text: L(a.lede) }),
+      UI.el('div', { class: 'sample', text: SAMPLES[a.id] || '' })
+    ]);
+  }
+
   function homePage() {
     var h = C.home[state.lang];
-    var list = UI.el('ul', { class: 'algo-list' }, A.map(function (a) {
-      return UI.el('li', null, [
-        UI.el('a', { href: '#/' + a.id }, [
-          UI.el('span', { class: 'num', text: a.num }),
-          UI.el('span', null, [
-            UI.el('span', { class: 'name' }, [
-              UI.el('span', { text: a.ar }),
-              UI.el('span', { class: 'en', text: a.name })
-            ]),
-            UI.el('span', { class: 'desc', text: L(a.lede) })
-          ]),
-          UI.el('span', { class: 'go', text: '' })
-        ])
-      ]);
-    }));
+    var ar = state.lang === 'ar';
+    var byId = {};
+    A.forEach(function (a) { byId[a.id] = a; });
 
-    var links = UI.el('div', { class: 'home-links' }, [
-      UI.el('a', { href: '#/comparison', text: t('comparison') }),
-      UI.el('a', { href: '#/attack', text: t('attack') }),
-      UI.el('a', { href: '#/architecture', text: t('architecture') }),
-      UI.el('a', { href: '#/discussion', text: t('discussion') })
-    ]);
+    var more = [
+      { id: 'comparison', t: t('comparison'), d: ar ? 'نفس الرسالة بالسبعة مع الوقت والحجم' : 'One text through all seven, timed' },
+      { id: 'attack', t: t('attack'), d: ar ? 'كسر قيصر واسترجاع مفتاح Hill' : 'Break Caesar, recover a Hill key' },
+      { id: 'architecture', t: t('architecture'), d: ar ? 'الكود والاختبارات والأرقام' : 'The code, tests and numbers' },
+      { id: 'discussion', t: t('discussion'), d: ar ? 'أسئلة وأجوبة للتحضير' : 'Questions and answers to prepare' }
+    ];
 
     return UI.el('div', null, [
-      UI.el('div', { class: 'intro' }, [
+      UI.el('div', { class: 'band' }, [
+        UI.el('div', { class: 'section-label', text: 'Computer Security & Cryptography' }),
         UI.el('h1', { class: 'title', text: h.simpleTitle }),
-        UI.el('p', { text: h.simpleSub })
+        UI.el('p', { class: 'lede', text: h.simpleSub })
       ]),
-      list,
-      links
+      UI.el('div', { class: 'section-label', text: ar ? 'الشيفرات الكلاسيكية' : 'Classical ciphers' }),
+      UI.el('div', { class: 'grid grid-3' }, ['caesar', 'playfair', 'hill'].map(function (id) { return algoCard(byId[id]); })),
+      UI.el('div', { class: 'section-label', text: ar ? 'الشيفرات الحديثة' : 'Modern ciphers' }),
+      UI.el('div', { class: 'grid grid-4' }, ['des', 'rsa', 'aes', 'hash'].map(function (id) { return algoCard(byId[id]); })),
+      UI.el('div', { class: 'section-label', text: ar ? 'المزيد' : 'More' }),
+      UI.el('div', { class: 'grid grid-4' }, more.map(function (m) {
+        return UI.el('a', { class: 'link-card', href: '#/' + m.id }, [
+          UI.el('b', { text: m.t }),
+          UI.el('span', { text: m.d })
+        ]);
+      }))
     ]);
   }
 
