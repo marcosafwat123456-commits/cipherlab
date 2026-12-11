@@ -14,7 +14,7 @@ window.ALGOS = [
     statusLabel: { ar: 'مكسورة', en: 'Broken' },
     keyspace: { ar: '25 مفتاح', en: '25 keys' },
     lede: {
-      ar: 'أقدم شيفرة استبدال معروفة: كل حرف بيتزحزح عدد ثابت من الخطوات. أسهل حاجة تتخيلها، وأسهل حاجة تتكسر.',
+      ar: 'كل حرف بيتزحزح عدد ثابت من الخطوات.',
       en: 'Every letter shifts by a fixed number of steps. The simplest cipher there is.'
     },
     tags: {
@@ -65,7 +65,7 @@ window.ALGOS = [
     statusLabel: { ar: 'قديمة', en: 'Legacy' },
     keyspace: { ar: '25! احتمال', en: '25! squares' },
     lede: {
-      ar: 'أول شيفرة بتشفّر حرفين مع بعض (Digraph). استخدمتها بريطانيا في الحرب العالمية الأولى، وفضلت مستخدمة لعقود — لكنها لسه بتتكسر بنص طويل.',
+      ar: 'بيشفّر حرفين مع بعض على مربع 5x5.',
       en: 'Two letters at a time on a 5x5 square, so single-letter frequencies disappear.'
     },
     tags: {
@@ -116,7 +116,7 @@ window.ALGOS = [
     statusLabel: { ar: 'مكسورة', en: 'Broken' },
     keyspace: { ar: '26⁴ لمصفوفة 2×2', en: '26⁴ for a 2×2 key' },
     lede: {
-      ar: 'شيفرة بتحوّل الحروف لأرقام وتضربهم في مصفوفة. أول شيفرة polygraphic عملية، وأول واحدة فيها فكرة الـ diffusion — وأول واحدة تتكسر بجبر خطي.',
+      ar: 'الحروف تتحول لأرقام وتتضرب في مصفوفة mod 26.',
       en: 'Letters become numbers and get multiplied by a matrix mod 26.'
     },
     tags: {
@@ -167,7 +167,7 @@ window.ALGOS = [
     statusLabel: { ar: 'اتكسرت 1998', en: 'Broken 1998' },
     keyspace: { ar: '2⁵⁶', en: '2⁵⁶' },
     lede: {
-      ar: 'المعيار الرسمي من 1977 لحد 2001. شبكة Feistel بـ16 جولة ومفتاح 56 بت فعلي — تصميم عبقرية وقّفته مساحة مفاتيح صغيرة.',
+      ar: 'شبكة Feistel بـ16 جولة ومفتاح 56 بت.',
       en: 'Sixteen Feistel rounds on 64-bit blocks with a 56-bit key.'
     },
     tags: {
@@ -218,7 +218,7 @@ window.ALGOS = [
     statusLabel: { ar: 'آمنة (2048+)', en: 'Secure (2048+)' },
     keyspace: { ar: 'تحليل n', en: 'Factoring n' },
     lede: {
-      ar: 'تشفير بمفتاحين: واحد علني وواحد سري. أساسه إن تحليل عدد كبير لعوامله الأولية صعب — وده اللي بيخلي المفتاح العلني آمن.',
+      ar: 'مفتاحين: واحد علني وواحد سري.',
       en: 'Two keys, one public and one private, resting on how hard n is to factor.'
     },
     tags: {
@@ -269,7 +269,7 @@ window.ALGOS = [
     statusLabel: { ar: 'آمنة', en: 'Secure' },
     keyspace: { ar: '2¹²⁸ / 2²⁵⁶', en: '2¹²⁸ / 2²⁵⁶' },
     lede: {
-      ar: 'المعيار الحالي في كل مكان: HTTPS، الواي فاي، الموبايل، البنوك. بلوك 128 بت، ومفاتيح 128/192/256، وكل جولة بتخلط كل بايت في كل حاجة.',
+      ar: 'بلوك 128 بت، 10 جولات، ومفتاح 128 بت.',
       en: '128-bit blocks, four steps per round, ten rounds for a 128-bit key.'
     },
     tags: {
@@ -320,7 +320,7 @@ window.ALGOS = [
     statusLabel: { ar: 'آمنة', en: 'Secure' },
     keyspace: { ar: 'مفيش مفتاح', en: 'No key' },
     lede: {
-      ar: 'مش تشفير: دالة في اتجاه واحد بتحوّل أي بيانات لبصمة 256 بت. أساس كلمات السر، والتوقيعات، والتأكد من إن الملفات مش اتغيرت.',
+      ar: 'اتجاه واحد: أي نص يطلع بصمة 256 بت.',
       en: 'One-way: any input becomes a fixed 256-bit fingerprint.'
     },
     tags: {
