@@ -361,3 +361,8 @@ h1.title .en {
 /* comparison table: let long English cells wrap instead of pushing the table out */
 table.tbl { width: 100%; table-layout: auto; }
 table.tbl th, table.tbl td { white-space: normal; overflow-wrap: anywhere; }
+
+/* team cards: one consistent reading direction for names and roles */
+.team-cards .card { direction: ltr; text-align: left; }
+.team-cards .card h4, .team-cards .card p { unicode-bidi: isolate; }
+.team-cards .card h4 { font-size: 16px; }

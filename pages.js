@@ -506,13 +506,15 @@
       el('h2', { class: 'section-title', text: d.teamTitle }),
       el('p', { class: 'muted small', text: d.teamSub }),
       el('div', { class: 'spacer' }),
-      H.cards(d.teamRoles, 2),
+      el('div', { class: 'team-cards' }, [H.cards((window.TEAM || []).map(function (m) {
+        return { h: m.name, p: (m.number ? m.number + ' · ' : '') + m.role };
+      }), 2)]),
       el('h2', { class: 'section-title', text: d.demoTitle }),
-      H.panel(d.demoTitle, null, [
+      H.panel(null, null, [
         el('ol', { class: 'clean' }, d.demo.map(function (s) { return el('li', { text: s }); }))
       ]),
       el('h2', { class: 'section-title', text: d.tipsTitle }),
-      H.panel(d.tipsTitle, null, [
+      H.panel(null, null, [
         el('ul', { class: 'clean' }, d.tips.map(function (s) { return el('li', { text: s }); }))
       ])
     ]);

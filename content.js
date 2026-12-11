@@ -515,9 +515,9 @@ window.CONTENT = {
 
 /* team names live here so they are easy to edit before submission */
 window.TEAM = [
-  { name: 'Salma mahmoud mohamed — 4241364', role: 'Classical ciphers' },
-  { name: 'زينب ياسر عبد الصادق — 4241612', role: 'DES and AES' },
-  { name: 'منصور خالد منصور — 4241095', role: 'RSA and the maths' },
-  { name: 'سما وليد محمد — 4241618', role: 'Hashing and interface' },
-  { name: 'Marco Safwat', role: 'Discussion and documentation' }
+  { name: 'Salma mahmoud mohamed', number: '4241364', role: 'Classical ciphers' },
+  { name: 'زينب ياسر عبد الصادق', number: '4241612', role: 'DES and AES' },
+  { name: 'منصور خالد منصور', number: '4241095', role: 'RSA and the maths' },
+  { name: 'سما وليد محمد', number: '4241618', role: 'Hashing and interface' },
+  { name: 'Marco Safwat', number: '', role: 'Discussion and documentation' }
 ];
