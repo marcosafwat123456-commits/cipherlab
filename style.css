@@ -322,7 +322,11 @@ footer.foot { border-top: 1px solid var(--line); background: var(--bg-deep); }
   .rail { position: static; }
   .rail .desc { margin-bottom: 14px; }
   .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .topnav a.opt { display: none; }
+  .topbar-inner { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 9px 12px; padding: 11px 18px; }
+  .brand { grid-area: 1 / 1 / 2 / 2; }
+  #lang-toggle { grid-area: 1 / 2 / 2 / 3; justify-self: end; }
+  .topnav { grid-area: 2 / 1 / 3 / 3; margin: 0; width: auto; gap: 15px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
+  .topnav a.opt { display: inline; font-size: 13px; white-space: nowrap; }
 }
 
 @media (max-width: 640px) {
