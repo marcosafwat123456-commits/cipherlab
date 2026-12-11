@@ -18,22 +18,22 @@
   /* ---------------- shared builders ---------------- */
 
   function panel(title, hint, children, extraClass) {
-    var h = UI.el('h3', null, [title]);
-    if (hint) h.appendChild(UI.el('span', { class: 'hint', text: hint }));
-    return UI.el('div', { class: 'panel' + (extraClass ? ' ' + extraClass : '') }, [h].concat(children || []));
+    var kids = [];
+    if (title) kids.push(UI.el('h3', null, [title]));
+    return UI.el('div', { class: 'lab-block' + (extraClass ? ' ' + extraClass : '') }, kids.concat(children || []));
   }
 
-  function field(label, input, help) {
+  function field(label, input, help, cls) {
     var kids = [UI.el('label', { text: label }), input];
     if (help) kids.push(UI.el('div', { class: 'help', text: help }));
-    return UI.el('div', { class: 'field' }, kids);
+    return UI.el('div', { class: 'field' + (cls ? ' ' + cls : '') }, kids);
   }
 
   function outBox(labelText) {
     var out = UI.el('div', { class: 'out empty', text: t('emptyOut') });
-    var copyBtn = UI.el('button', { class: 'btn small ghost', type: 'button', text: t('copy') });
-    var head = UI.el('div', { class: 'out-head' }, [UI.el('label', { text: labelText || t('output') }), copyBtn]);
-    var node = UI.el('div', null, [head, out]);
+    var copyBtn = UI.el('button', { class: 'btn plain tiny', type: 'button', text: t('copy') });
+    var head = UI.el('div', { class: 'result-head' }, [UI.el('label', { class: 'lbl', text: labelText || t('output') }), copyBtn]);
+    var node = UI.el('div', { class: 'result' }, [head, out]);
     var api = {
       node: node,
       out: out,
@@ -99,23 +99,20 @@
   }
 
   function pageHead(opts) {
-    return UI.el('div', { class: 'algo-head' }, [
-      opts.num ? UI.el('div', { class: 'watermark', text: opts.num }) : null,
-      UI.el('h1', null, [
+    return UI.el('div', null, [
+      UI.el('div', { class: 'crumbs' }, [UI.el('a', { href: '#/home', text: t('allAlgos') })]),
+      UI.el('h1', { class: 'title' }, [
         UI.el('span', { text: opts.title }),
-        opts.ar ? UI.el('span', { class: 'ar', text: opts.ar }) : null
+        opts.ar ? UI.el('span', { class: 'en', text: opts.ar }) : null
       ]),
-      UI.el('p', { class: 'lede', text: opts.lede }),
-      UI.el('div', { class: 'tags' }, (opts.tags || []).map(function (tag) {
-        return UI.el('span', { class: 'tag' + (tag.cls ? ' ' + tag.cls : ''), text: tag.text });
-      }))
+      UI.el('p', { class: 'lede', text: opts.lede })
     ]);
   }
 
   function cards(items, cols) {
-    return UI.el('div', { class: 'grid-' + (cols || 2) }, items.map(function (it) {
+    return UI.el('div', { class: 'cards' }, items.map(function (it) {
       return UI.el('div', { class: 'card' }, [
-        it.kicker ? UI.el('div', { class: 'kicker', text: it.kicker }) : null,
+        it.kicker ? UI.el('div', { class: 'small dim', text: it.kicker }) : null,
         UI.el('h4', { text: it.h }),
         UI.el('p', { text: it.p })
       ]);
@@ -141,44 +138,18 @@
   }
 
   function buildChrome() {
-    var sidebar = document.getElementById('sidebar');
-    UI.clear(sidebar);
-
-    var blockMain = UI.el('div', { class: 'side-block' }, [
-      UI.el('div', { class: 'side-title', text: t('navMain') }),
-      navLink('home', null, t('home'), null)
-    ]);
-    sidebar.appendChild(blockMain);
-
-    var algoLinks = A.map(function (a) {
-      return navLink(a.id, a.num, a.name, a.ar);
-    });
-    sidebar.appendChild(UI.el('div', { class: 'side-block' }, [
-      UI.el('div', { class: 'side-title', text: t('navAlgos') })
-    ].concat(algoLinks)));
-
-    sidebar.appendChild(UI.el('div', { class: 'side-block' }, [
-      UI.el('div', { class: 'side-title', text: t('navLab') }),
-      navLink('comparison', null, t('comparison'), null),
-      navLink('attack', null, t('attack'), null)
-    ]));
-
-    sidebar.appendChild(UI.el('div', { class: 'side-block' }, [
-      UI.el('div', { class: 'side-title', text: t('navProject') }),
-      navLink('architecture', null, t('architecture'), null),
-      navLink('discussion', null, t('discussion'), null)
-    ]));
-
     var topnav = document.getElementById('topnav');
     UI.clear(topnav);
-    ['home', 'comparison', 'attack', 'discussion'].forEach(function (id) {
-      topnav.appendChild(UI.el('a', { href: '#/' + id, text: routeLabel(id), 'data-route': id }));
+    [['home', ''], ['comparison', 'opt'], ['attack', 'opt'], ['discussion', 'opt']].forEach(function (p) {
+      topnav.appendChild(UI.el('a', { href: '#/' + p[0], class: p[1], text: routeLabel(p[0]), 'data-route': p[0] }));
     });
-
-    document.getElementById('brand-sub').textContent = t('brandSub');
+    var bs = document.getElementById('brand-sub');
+    if (bs) bs.textContent = t('brandSub');
     document.getElementById('lang-toggle').textContent = t('lang');
-    document.getElementById('footer-note').textContent = t('footerNote');
-    document.getElementById('footer-meta').textContent = t('course');
+    var fn = document.getElementById('footer-note');
+    if (fn) fn.textContent = t('footerNote');
+    var fm = document.getElementById('footer-meta');
+    if (fm) fm.textContent = t('course');
   }
 
   function navLink(id, num, label, sub) {
@@ -201,49 +172,45 @@
     var traceBox = UI.el('div', { class: 'trace' });
     var ctl = CONTROLS[algo.controls](algo, traceBox);
 
-    var head = pageHead({
-      num: algo.num,
-      title: algo.name,
-      ar: algo.ar,
-      lede: L(algo.lede),
-      tags: L(algo.tags).map(function (x, i) {
-        return { text: x, cls: i === 0 ? 'info' : '' };
-      }).concat([
-        { text: algo.era, cls: '' },
-        { text: L(algo.type), cls: '' },
-        { text: L(algo.keyspace), cls: '' },
-        { text: L(algo.statusLabel), cls: algo.status === 'secure' ? 'ok' : (algo.status === 'broken' ? 'bad' : 'warn') }
-      ])
-    });
-
-    var lab = UI.el('div', { class: 'lab' }, [
-      panel(t('inputPanel'), null, [ctl.node]),
-      panel(t('trace'), t('traceHint'), [traceBox])
-    ]);
-
-    var theory = UI.el('div', null, [
-      UI.el('h2', { class: 'section-title', text: t('theory') }),
-      cards(L(algo.theory), 2)
-    ]);
-
-    var defend = UI.el('div', null, [
-      UI.el('h2', { class: 'section-title', text: t('defend') }),
-      UI.el('div', { class: 'memorize' }, [
-        UI.el('span', { class: 'lbl', text: t('memorize') }),
-        UI.el('span', { text: L(algo.memorize) })
+    var head = UI.el('div', null, [
+      UI.el('div', { class: 'crumbs' }, [UI.el('a', { href: '#/home', text: t('allAlgos') })]),
+      UI.el('h1', { class: 'title' }, [
+        UI.el('span', { text: algo.ar }),
+        UI.el('span', { class: 'en', text: algo.name })
       ]),
-      UI.el('div', { class: 'spacer' }),
-      UI.el('div', { class: 'qa' }, L(algo.defence).map(function (q) {
-        return UI.el('div', { class: 'q' }, [
-          UI.el('div', { class: 'ask', text: q.q }),
-          UI.el('div', { class: 'ans', text: q.a })
-        ]);
-      }))
+      UI.el('p', { class: 'lede', text: L(algo.lede) }),
+      UI.el('p', { class: 'note', text: L(algo.statusLabel) + ' · ' + L(algo.keyspace) + ' · ' + algo.era })
     ]);
 
-    var wrap = UI.el('div', null, [head, lab, theory, defend]);
+    var depth = UI.el('div', { style: 'margin-top:44px' }, [
+      UI.el('details', { class: 'block' }, [
+        UI.el('summary', { text: t('trace') }),
+        UI.el('div', { class: 'inner' }, [traceBox])
+      ]),
+      UI.el('details', { class: 'block' }, [
+        UI.el('summary', { text: t('theory') }),
+        UI.el('div', { class: 'inner' }, [cards(L(algo.theory), 2)])
+      ]),
+      UI.el('details', { class: 'block' }, [
+        UI.el('summary', { text: t('defend') }),
+        UI.el('div', { class: 'inner' }, [
+          UI.el('div', { class: 'memorize' }, [
+            UI.el('span', { class: 'lbl', text: t('memorize') }),
+            UI.el('span', { text: L(algo.memorize) })
+          ]),
+          UI.el('div', { class: 'qa' }, L(algo.defence).map(function (q) {
+            return UI.el('div', { class: 'q' }, [
+              UI.el('div', { class: 'ask', text: q.q }),
+              UI.el('div', { class: 'ans', text: q.a })
+            ]);
+          }))
+        ])
+      ])
+    ]);
+
+    var node = UI.el('div', null, [head, UI.el('div', { style: 'margin-top:26px' }, [ctl.node]), depth]);
     setTimeout(function () { if (ctl.autorun) ctl.autorun(); }, 0);
-    return wrap;
+    return node;
   }
 
   /* ---------------- per-algorithm controls ---------------- */
@@ -301,10 +268,9 @@
       var node = UI.el('div', null, [
         field(t('plaintext'), text),
         UI.el('div', { class: 'row-inline' }, [
-          field(state.lang === 'ar' ? 'الإزاحة (المفتاح)' : 'Shift (key)', num, '1 – 25'),
+          field(state.lang === 'ar' ? 'الإزاحة (المفتاح)' : 'Shift (key)', num, '1 – 25', 'narrow'),
           UI.el('div', { class: 'field' }, [UI.el('label', { text: state.lang === 'ar' ? 'الأبجدية' : 'Alphabet' }), alphaSeg])
         ]),
-        UI.el('div', { class: 'field' }, [range]),
         twoButtons(run),
         out.node
       ]);
@@ -528,107 +494,37 @@
 
   function homePage() {
     var h = C.home[state.lang];
-    var algoCards = A.map(function (a) {
-      return UI.el('a', { class: 'card', href: '#/' + a.id }, [
-        UI.el('div', { class: 'kicker', text: a.num + ' · ' + a.era }),
-        UI.el('h4', { text: a.name + ' — ' + a.ar }),
-        UI.el('p', { text: L(a.lede) })
-      ]);
-    });
-
-    var stats = UI.el('div', { class: 'stats' }, h.stats.map(function (s) {
-      return UI.el('div', { class: 'stat' }, [
-        UI.el('div', { class: 'n', text: s[0] }),
-        UI.el('div', { class: 'l', text: s[1] })
-      ]);
-    }));
-
-    var strip = UI.el('div', { class: 'hero-strip', id: 'hero-strip' });
-
-    var team = UI.el('div', { class: 'grid-3' }, (window.TEAM || []).map(function (m) {
-      return UI.el('div', { class: 'card' }, [
-        UI.el('div', { class: 'kicker', text: 'STUDENT' }),
-        UI.el('h4', { text: m.name }),
-        UI.el('p', { text: m.role })
-      ]);
-    }));
-
-    var wrap = UI.el('div', null, [
-      UI.el('div', { class: 'hero' }, [
-        UI.el('div', { class: 'eyebrow', text: h.eyebrow }),
-        UI.el('h1', { html: h.title }),
-        UI.el('p', { class: 'sub', text: h.sub }),
-        UI.el('div', { class: 'btn-row' }, [
-          UI.el('a', { class: 'btn primary', href: '#/caesar', text: h.ctaStart }),
-          UI.el('a', { class: 'btn', href: '#/discussion', text: h.ctaDiscuss }),
-          UI.el('a', { class: 'btn ghost', href: '#/architecture', text: h.ctaArch })
-        ]),
-        UI.el('div', { class: 'small dim', style: 'margin-bottom:8px', text: h.stripTitle }),
-        strip,
-        stats
-      ]),
-      UI.el('h2', { class: 'section-title', text: h.whyTitle }),
-      cards(h.why, 2),
-      UI.el('h2', { class: 'section-title', text: h.algosTitle }),
-      UI.el('p', { class: 'muted small', text: h.algosSub }),
-      UI.el('div', { class: 'grid-3', style: 'margin-top:12px' }, algoCards),
-      UI.el('h2', { class: 'section-title', text: h.techTitle }),
-      UI.el('div', { class: 'callout' }, [
-        UI.el('strong', { text: 'HTML · CSS · JavaScript' }),
-        UI.el('p', { text: h.tech })
-      ]),
-      UI.el('h2', { class: 'section-title', text: h.teamTitle }),
-      UI.el('p', { class: 'muted small', html: h.teamSub }),
-      team,
-      UI.el('div', { class: 'panel', style: 'margin-top:26px;text-align:center' }, [
-        UI.el('h3', { style: 'justify-content:center', text: h.ctaEndTitle }),
-        UI.el('p', { class: 'muted', text: h.ctaEndSub }),
-        UI.el('div', { class: 'btn-row', style: 'justify-content:center;margin-top:8px' }, [
-          UI.el('a', { class: 'btn primary', href: '#/discussion', text: h.ctaDiscuss })
+    var list = UI.el('ul', { class: 'algo-list' }, A.map(function (a) {
+      return UI.el('li', null, [
+        UI.el('a', { href: '#/' + a.id }, [
+          UI.el('span', { class: 'num', text: a.num }),
+          UI.el('span', null, [
+            UI.el('span', { class: 'name' }, [
+              UI.el('span', { text: a.ar }),
+              UI.el('span', { class: 'en', text: a.name })
+            ]),
+            UI.el('span', { class: 'desc', text: L(a.lede) })
+          ]),
+          UI.el('span', { class: 'go', text: '' })
         ])
-      ])
+      ]);
+    }));
+
+    var links = UI.el('div', { class: 'home-links' }, [
+      UI.el('a', { href: '#/comparison', text: t('comparison') }),
+      UI.el('a', { href: '#/attack', text: t('attack') }),
+      UI.el('a', { href: '#/architecture', text: t('architecture') }),
+      UI.el('a', { href: '#/discussion', text: t('discussion') })
     ]);
 
-    setTimeout(function () { runStrip(strip); }, 0);
-    return wrap;
-  }
-
-  var STRIP_WORDS = ['SECRET', 'CAIRO', 'MARCO', 'HELLO', 'CYBER2'];
-  var stripIndex = 0;
-
-  function stripValue(id, word) {
-    try {
-      if (id === 'caesar') return CL.caesar.encrypt(word, 7).output;
-      if (id === 'playfair') return CL.playfair.encrypt(word, 'CIPHERLAB').output;
-      if (id === 'hill') return CL.hill.encrypt(word, '3 3 2 5', 2).output;
-      if (id === 'des') return CL.des.encrypt(word, '12345678').output.slice(0, 16).toUpperCase();
-      if (id === 'rsa') return CL.rsa.encrypt(word, CL.rsa.fromPQ(61n, 53n, 17n)).output.slice(0, 22).toUpperCase();
-      if (id === 'aes') return CL.aes.encrypt(word, 'Thats my Kung Fu').output.slice(0, 16);
-      if (id === 'hash') return CL.hashing.sha256(word).slice(0, 16);
-    } catch (e) { return '—'; }
-    return '—';
-  }
-
-  function runStrip(container) {
-    UI.clear(container);
-    var word = STRIP_WORDS[stripIndex % STRIP_WORDS.length];
-    container.appendChild(UI.el('div', { class: 'strip-cell plain' }, [
-      UI.el('div', { class: 'k', text: state.lang === 'ar' ? 'الكلمة الأصلية' : 'Plaintext' }),
-      UI.el('div', { class: 'v', text: word })
-    ]));
-    A.forEach(function (a) {
-      var id = a.id === 'hash' ? 'hash' : a.id;
-      container.appendChild(UI.el('div', { class: 'strip-cell' }, [
-        UI.el('div', { class: 'k', text: a.name }),
-        UI.el('div', { class: 'v', text: stripValue(id, word) || '—' })
-      ]));
-    });
-    stripIndex++;
-    var timer = setInterval(function () {
-      if (!document.body.contains(container)) { clearInterval(timer); return; }
-      runStrip(container);
-    }, 2600);
-    state.timers.push(timer);
+    return UI.el('div', null, [
+      UI.el('div', { class: 'intro' }, [
+        UI.el('h1', { class: 'title', text: h.simpleTitle }),
+        UI.el('p', { text: h.simpleSub })
+      ]),
+      list,
+      links
+    ]);
   }
 
   /* ---------------- router ---------------- */
@@ -654,9 +550,8 @@
     else if (window.PAGE_BUILDERS && window.PAGE_BUILDERS[id]) node = window.PAGE_BUILDERS[id](H);
     else node = homePage();
 
-    main.appendChild(node);
-    markActive(algo ? id : id);
-    document.getElementById('sidebar').classList.remove('open');
+    main.appendChild(UI.el('div', { class: 'wrap' }, [node]));
+    markActive(id);
     window.scrollTo({ top: 0, behavior: 'auto' });
     document.title = 'CipherLab — ' + (algo ? algo.name : routeLabel(id));
   }
@@ -684,7 +579,7 @@
       savedTheme = localStorage.getItem('cipherlab-theme');
     } catch (e) {}
     state.lang = savedLang === 'en' ? 'en' : 'ar';
-    setTheme(savedTheme === 'light' ? 'light' : 'dark');
+    setTheme(savedTheme === 'dark' ? 'dark' : 'light');
     document.documentElement.lang = state.lang;
     document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
 
@@ -697,8 +592,10 @@
     document.getElementById('theme-toggle').addEventListener('click', function () {
       setTheme(state.theme === 'dark' ? 'light' : 'dark');
     });
-    document.getElementById('menu-toggle').addEventListener('click', function () {
-      document.getElementById('sidebar').classList.toggle('open');
+    var mt = document.getElementById('menu-toggle');
+    if (mt) mt.addEventListener('click', function () {
+      var sb = document.getElementById('sidebar');
+      if (sb) sb.classList.toggle('open');
     });
     window.addEventListener('hashchange', render);
   }

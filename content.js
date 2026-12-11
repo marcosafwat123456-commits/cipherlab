@@ -59,7 +59,8 @@ window.CONTENT = {
       broken: 'مكسورة',
       secure: 'آمنة عملياً',
       legacy: 'قديمة',
-      menu: 'القائمة'
+      menu: 'القائمة',
+      allAlgos: 'كل الخوارزميات'
     },
     en: {
       brandSub: 'Crypto Lab',
@@ -114,13 +115,16 @@ window.CONTENT = {
       broken: 'Broken',
       secure: 'Secure in practice',
       legacy: 'Legacy',
-      menu: 'Menu'
+      menu: 'Menu',
+      allAlgos: 'All algorithms'
     }
   },
 
   /* ---------------- home ---------------- */
   home: {
     ar: {
+      simpleTitle: 'معمل التشفير',
+      simpleSub: 'سبع خوارزميات تشفير. اختار واحدة من تحت، اكتب النص، وشوف النتيجة على طول. ولو حبيت تفهم أعمق، كل صفحة فيها الخطوات والشرح وأسئلة المناقشة.',
       eyebrow: 'مشروع مادة Computer Security & Cryptography — 15 درجة',
       title: 'سبع خوارزميات تشفير، <span class="grad">مكشوفة من جوه</span>',
       sub: 'مش مجرد نماذج تشفير: كل خوارزمية بتشتغل قدامك خطوة بخطوة — الجولات، المصفوفات، المفاتيح الفرعية — ومعاها هجوم حقيقي يوضح ليه الشيفرات القديمة وقعت والحديثة صمدت.',
@@ -153,6 +157,8 @@ window.CONTENT = {
       ctaEndSub: 'صفحة شرح المناقشة فيها كل اللي محتاجه: أسئلة عامة، سطر لكل خوارزمية، وتقسيم الشغل على الفريق.'
     },
     en: {
+      simpleTitle: 'Crypto Lab',
+      simpleSub: 'Seven ciphers. Pick one below, type your text and see the result straight away. Every page also carries the steps, the explanation and the discussion questions if you want the depth.',
       eyebrow: 'Computer Security & Cryptography project — 15 marks',
       title: 'Seven ciphers, <span class="grad">opened up from the inside</span>',
       sub: 'Not seven forms that print output: every algorithm runs in front of you step by step — rounds, matrices, subkeys — and each one comes with a real attack that shows why the old ciphers fell and the modern ones held.',
