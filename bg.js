@@ -47,7 +47,7 @@
         if (y < -LINE || y > H + LINE) continue;
         var a = 0.075 - i * 0.006;
         if (a <= 0) continue;
-        ctx.fillStyle = 'rgba(126, 214, 168, ' + a.toFixed(3) + ')';
+        ctx.fillStyle = 'rgba(139, 198, 214, ' + a.toFixed(3) + ')';
         ctx.fillText(charAt(col, i, tick + Math.floor(col.phase)), col.x, y);
       }
     }

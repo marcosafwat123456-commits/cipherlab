@@ -5,21 +5,22 @@
    ============================================================ */
 
 :root {
-  --bg: #0a0b0c;
-  --bg-deep: #070808;
-  --card: #131617;
-  --card-2: #191d1e;
-  --well: #0d0f10;
-  --ink: #eceeed;
-  --ink-2: #cdd2d1;
-  --muted: #98a09e;
-  --faint: #6f7775;
-  --line: rgba(238, 245, 244, 0.12);
-  --line-2: rgba(238, 245, 244, 0.22);
-  --accent: #a3d9b8;
-  --accent-ink: #04241a;
-  --blue: #8bb7d6;
+  --bg: #101a2b;
+  --bg-deep: #0c1522;
+  --card: #162234;
+  --card-2: #1b2a40;
+  --well: #0d1826;
+  --ink: #edf2f8;
+  --ink-2: #ccd8e6;
+  --muted: #93a5ba;
+  --faint: #6d8099;
+  --line: rgba(198, 220, 245, 0.14);
+  --line-2: rgba(198, 220, 245, 0.26);
+  --accent: #9fd8bd;
+  --accent-ink: #06241a;
+  --blue: #93bde0;
   --warn: #e9c4a4;
+  --ease: cubic-bezier(.22, .61, .36, 1);
   --mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   --sans: "Cairo", "Segoe UI", Tahoma, sans-serif;
   --max: 1080px;
@@ -437,3 +438,77 @@ h1.title .en { font-size: 13px; font-weight: 400; color: var(--muted); margin-to
 
 /* the background layer sits behind a near-black page */
 #bg-live { opacity: .55; }
+
+
+/* ---------- live gestures: quiet motion on hover, focus and route change ----------
+   Nothing here adds text or boxes. Only state the pointer or the keyboard is
+   already on gets a small, quick response, and it all stops for reduced motion. */
+a, button, .tool, .seg button, textarea, input, select,
+.algo-row, .atk-head, .atk-row, .card, .panel, .algo-card, .lab-block {
+  transition:
+    background-color .22s var(--ease),
+    border-color .22s var(--ease),
+    color .2s var(--ease),
+    box-shadow .25s var(--ease),
+    transform .18s var(--ease);
+}
+
+/* top nav: the mark under a link grows from the reading edge */
+.topnav a { position: relative; }
+.topnav a::after {
+  content: ""; position: absolute; inset-inline-start: 0; bottom: -6px;
+  height: 1px; width: 0; background: var(--accent);
+  transition: width .26s var(--ease);
+}
+.topnav a:hover::after, .topnav a.active::after { width: 100%; }
+.topnav a:hover { text-decoration: none; }
+
+/* the seven cipher rows: a hairline grows on the leading edge, the row warms,
+   the name brightens, the arrow steps inward */
+.algo-row { position: relative; }
+.algo-row::before {
+  content: ""; position: absolute; inset-inline-start: 0; top: 0; bottom: 0; width: 2px;
+  background: var(--accent); transform: scaleY(0); transform-origin: top;
+  transition: transform .26s var(--ease);
+}
+.algo-row:hover::before, .algo-row:focus-visible::before { transform: scaleY(1); }
+.algo-row:hover, .algo-row:focus-visible {
+  background: linear-gradient(to left, rgba(159, 216, 189, .07), rgba(159, 216, 189, 0));
+}
+.algo-row:hover .name, .algo-row:focus-visible .name { color: #ffffff; }
+.algo-row:hover .num { color: var(--accent); }
+.algo-row:hover .chev { transform: translateX(-4px); }
+.algo-row:active { transform: translateY(1px); }
+.algo-row .chev { transition: transform .22s var(--ease), color .22s var(--ease); }
+.algo-row .name, .algo-row .num { transition: color .2s var(--ease); }
+
+/* buttons: lift a hair, settle when pressed */
+button.btn:hover, a.btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(4, 10, 20, .35); }
+button.btn:active, a.btn:active { transform: translateY(0); box-shadow: none; }
+
+/* fields: a soft ring while they hold the cursor */
+textarea:focus, input:focus, select:focus { box-shadow: 0 0 0 3px rgba(159, 216, 189, .13); outline: none; }
+
+/* attack rows */
+.atk-head { transition: color .2s var(--ease), padding-inline-start .22s var(--ease); }
+.atk-head:hover { padding-inline-start: 4px; }
+.atk-row:hover { background: rgba(255, 255, 255, .018); }
+
+/* keyboard users get the same feedback as the mouse */
+a:focus-visible, button:focus-visible, .tool:focus-visible {
+  outline: 2px solid rgba(159, 216, 189, .55); outline-offset: 3px;
+}
+
+/* each route settles in instead of snapping */
+main > * { animation: pageIn .3s var(--ease) both; }
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
