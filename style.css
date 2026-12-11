@@ -5,21 +5,22 @@
    ============================================================ */
 
 :root {
-  --bg: #101a2b;
-  --bg-deep: #0c1522;
-  --card: #162234;
-  --card-2: #1b2a40;
-  --well: #0d1826;
-  --ink: #edf2f8;
-  --ink-2: #ccd8e6;
-  --muted: #93a5ba;
-  --faint: #6d8099;
-  --line: rgba(198, 220, 245, 0.14);
-  --line-2: rgba(198, 220, 245, 0.26);
-  --accent: #9fd8bd;
-  --accent-ink: #06241a;
-  --blue: #93bde0;
+  --bg: #07161a;
+  --bg-deep: #051013;
+  --card: #0b1f22;
+  --card-2: #0f272b;
+  --well: #081a1d;
+  --ink: #e9f4f0;
+  --ink-2: #c3d6d1;
+  --muted: #8ba5a1;
+  --faint: #68827f;
+  --line: rgba(120, 220, 190, 0.13);
+  --line-2: rgba(120, 220, 190, 0.24);
+  --accent: #3cd6a8;
+  --accent-ink: #04241b;
+  --blue: #6fd2e8;
   --warn: #e9c4a4;
+  --glow: rgba(60, 214, 168, 0.26);
   --ease: cubic-bezier(.22, .61, .36, 1);
   --mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   --sans: "Cairo", "Segoe UI", Tahoma, sans-serif;
@@ -30,6 +31,7 @@
 
 body {
   margin: 0;
+  overflow-x: hidden;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
@@ -511,4 +513,103 @@ main > * { animation: pageIn .3s var(--ease) both; }
     transition: none !important;
     animation: none !important;
   }
+}
+
+
+/* ---------- the mark: a shield inside two slowly turning rings ---------- */
+.logo { display: flex; align-items: center; gap: 11px; }
+.logo .mark { width: 34px; height: 34px; color: var(--accent); flex: 0 0 auto; overflow: visible; }
+.logo .mark circle { fill: none; stroke: currentColor; }
+.logo .rings circle { stroke-opacity: .28; stroke-width: .9; stroke-dasharray: 2 5; }
+.logo .rings.rev circle { stroke-opacity: .5; stroke-dasharray: 17 46; }
+.logo .shield { fill: rgba(60, 214, 168, .09); stroke: var(--accent); stroke-width: 1.5; stroke-linejoin: round; }
+.logo .key { fill: var(--accent); stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; }
+.logo .rings { transform-box: fill-box; transform-origin: center; animation: logoSpin 26s linear infinite; }
+.logo .rings.rev { animation: logoSpinRev 40s linear infinite; }
+.logo .word { display: flex; flex-direction: column; line-height: 1.15; }
+.logo .word b { font-size: 16.5px; font-weight: 700; letter-spacing: .01em; color: var(--ink); }
+.logo .word span { font-size: 11.5px; color: var(--faint); }
+.logo:hover .mark { filter: drop-shadow(0 0 7px rgba(60, 214, 168, .45)); }
+@keyframes logoSpin { to { transform: rotate(360deg); } }
+@keyframes logoSpinRev { to { transform: rotate(-360deg); } }
+
+/* ---------- home: hero ---------- */
+.home { position: relative; }
+.hero { position: relative; padding: 62px 0 54px; text-align: center; }
+.hero-glow {
+  position: absolute; inset: -90px -14% auto -14%; height: 460px; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(44% 58% at 50% 40%, var(--glow), rgba(60, 214, 168, .08) 46%, transparent 74%),
+    radial-gradient(26% 34% at 70% 12%, rgba(111, 210, 232, .08), transparent 72%);
+  animation: glowBreath 9s ease-in-out infinite;
+}
+.hero > :not(.hero-glow) { position: relative; z-index: 1; }
+.kicker {
+  margin: 0 0 16px; font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--accent); font-weight: 500;
+}
+h1.hero-title { margin: 0 0 12px; font-size: 40px; font-weight: 700; letter-spacing: -.01em; }
+.hero-sub { margin: 0 auto 26px; max-width: 44ch; font-size: 16.5px; color: var(--muted); }
+.hero-actions { display: flex; gap: 11px; justify-content: center; flex-wrap: wrap; }
+.hero-actions .btn { padding: 10px 24px; }
+@keyframes glowBreath {
+  0%, 100% { opacity: .82; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+/* ---------- home: sections ---------- */
+.sec { padding: 40px 0; border-top: 1px solid var(--line); }
+.sec-head { margin-bottom: 20px; }
+.sec-head h2 { font-size: 21px; margin: 0 0 5px; }
+.sec-head p { margin: 0; font-size: 14.5px; color: var(--muted); }
+.group-label {
+  font-size: 11.5px; letter-spacing: .14em; color: var(--faint);
+  margin: 20px 0 10px; text-transform: uppercase;
+}
+.pcard-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.pcard-grid.mini { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pcard-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sec-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.sec-row .sec-head { margin-bottom: 0; }
+.pcard {
+  display: block; padding: 17px 16px; border-radius: 12px; color: var(--ink);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .006));
+  border: 1px solid var(--line);
+  transition: transform .22s var(--ease), border-color .22s var(--ease),
+              box-shadow .3s var(--ease), background-color .22s var(--ease);
+}
+.pcard:hover, .pcard:focus-visible {
+  transform: translateY(-2px); text-decoration: none;
+  border-color: rgba(60, 214, 168, .38);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .38), 0 0 0 1px rgba(60, 214, 168, .1) inset;
+}
+.pcard .ico {
+  width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
+  background: rgba(60, 214, 168, .1); color: var(--accent); margin-bottom: 12px;
+  border: 1px solid rgba(60, 214, 168, .18);
+}
+.pcard .ico svg { width: 18px; height: 18px; display: block; }
+.pcard h3 { margin: 0 0 3px; font-size: 16px; font-weight: 600; text-align: right; }
+html[dir="ltr"] .pcard h3 { text-align: left; }
+.pcard p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+.pcard-grid.mini .pcard { display: flex; align-items: center; gap: 11px; padding: 13px 14px; }
+.pcard-grid.mini .pcard .ico { margin: 0; width: 28px; height: 28px; border-radius: 8px; }
+.pcard-grid.mini .pcard .ico svg { width: 15px; height: 15px; }
+.pcard-grid.mini .pcard h3 { margin: 0; font-size: 14px; direction: rtl; text-align: start; }
+
+@media (max-width: 900px) {
+  .pcard-grid, .pcard-grid.mini, .pcard-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-glow { inset: -70px 0 auto 0; }
+  h1.hero-title { font-size: 34px; }
+  .hero { padding: 44px 0 40px; }
+}
+@media (max-width: 560px) {
+  .pcard-grid, .pcard-grid.mini, .pcard-grid.four { grid-template-columns: minmax(0, 1fr); }
+  h1.hero-title { font-size: 30px; }
+  .hero-sub { font-size: 15.5px; }
+  .sec { padding: 32px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo .rings, .hero-glow { animation: none !important; }
 }

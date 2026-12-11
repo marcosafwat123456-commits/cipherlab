@@ -503,17 +503,112 @@
     ]);
   }
 
+  /* ---------------- home page: hero, then one section per idea ---------------- */
+
+  /* small line icons, one per card, drawn as paths so nothing depends on an icon font */
+  var ICON = {
+    shift: '<path d="M4 12h11M9.5 7.5L15 12l-5.5 4.5"/>',
+    pair: '<path d="M4 4h5v5H4zM15 4h5v5h-5zM4 15h5v5H4zM15 15h5v5h-5z"/><path d="M9 6.5h6M6.5 9v6M17.5 9v6M9 17.5h6"/>',
+    matrix: '<path d="M8 4H4.5v16H8M16 4h3.5v16H16"/><path d="M9.5 9.5h5M9.5 12h5M9.5 14.5h5"/>',
+    swap: '<path d="M4 9h13l-3-3M20 15H7l3 3"/>',
+    grid: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+    key: '<path d="M14.5 9.5a3.5 3.5 0 1 1-4.6 3.3L4 18.7V21h2.4l.9-.9v-2.2h2.2v-2.2h2.2l1.2-1.2a3.5 3.5 0 0 0 1.6-5z"/>',
+    hash: '<path d="M9.5 4L7.5 20M16.5 4l-2 16M4.5 9h16M3.5 15h16"/>',
+    shieldX: '<path d="M12 3.5l7 2.8v5.6c0 4.4-2.9 7.4-7 8.9-4.1-1.5-7-4.5-7-8.9V6.3z"/><path d="M9.6 9.6l4.8 4.8M14.4 9.6l-4.8 4.8"/>',
+    bars: '<path d="M4 20V11M9.5 20V6M15 20v-6M20.5 20V9"/>',
+    keyspace: '<path d="M4 6h4M10 6h4M16 6h4M4 12h4M10 12h4M16 12h4M4 18h4M10 18h4M16 18h4"/>',
+    slash: '<path d="M12 3.5l7 2.8v5.6c0 4.4-2.9 7.4-7 8.9-4.1-1.5-7-4.5-7-8.9V6.3z"/><path d="M8 16L16 8"/>'
+  };
+
+  function icon(name) {
+    return UI.el('span', { class: 'ico', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      (ICON[name] || ICON.shift) + '</svg>' });
+  }
+
+  /* one short Arabic line per cipher: what it does, nothing more */
+  var HOME_LINE = {
+    caesar: 'إزاحة ثابتة لكل حرف.',
+    playfair: 'بيشفّر حرفين مع بعض.',
+    hill: 'ضرب مصفوفات على الحروف.',
+    des: '56 بت، 16 دورة.',
+    aes: '128 بت، حالة 4×4.',
+    rsa: 'مفتاح عام ومفتاح خاص.',
+    hash: 'اتجاه واحد، مفيش رجوع.'
+  };
+  var HOME_ICON = {
+    caesar: 'shift', playfair: 'pair', hill: 'matrix',
+    des: 'swap', aes: 'grid', rsa: 'key', hash: 'hash'
+  };
+
+  var ATTACKS = [
+    { name: 'كسر Caesar', icon: 'slash' },
+    { name: 'تحليل التكرار', icon: 'bars' },
+    { name: 'مفتاح Hill', icon: 'matrix' },
+    { name: 'RSA صغير', icon: 'key' },
+    { name: 'مساحة المفاتيح', icon: 'keyspace' },
+    { name: 'Hashing', icon: 'hash' }
+  ];
+
+  function cipherCard(a) {
+    return UI.el('a', { class: 'pcard', href: '#/' + a.id }, [
+      icon(HOME_ICON[a.id] || 'shift'),
+      UI.el('h3', { text: a.name }),
+      UI.el('p', { text: HOME_LINE[a.id] || '' })
+    ]);
+  }
+
   function homePage() {
-    var h = C.home[state.lang];
     var byId = {};
     A.forEach(function (a) { byId[a.id] = a; });
+    var classical = ['caesar', 'playfair', 'hill'].map(function (id) { return byId[id]; });
+    var modern = ['des', 'aes', 'rsa', 'hash'].map(function (id) { return byId[id]; });
 
-    return UI.el('div', null, [
-      UI.el('div', { class: 'home-head' }, [
-        UI.el('h1', { class: 'title', text: h.simpleTitle }),
-        UI.el('p', { class: 'lede', text: h.simpleSub })
+    return UI.el('div', { class: 'home' }, [
+      UI.el('section', { class: 'hero' }, [
+        UI.el('div', { class: 'hero-glow', 'aria-hidden': 'true' }),
+        UI.el('p', { class: 'kicker', text: 'Computer Security and Cryptography' }),
+        UI.el('h1', { class: 'hero-title', text: 'معمل التشفير' }),
+        UI.el('p', { class: 'hero-sub', text: 'سبع خوارزميات تشفير شغالة، وهجمات حقيقية عليها.' }),
+        UI.el('div', { class: 'hero-actions' }, [
+          UI.el('a', { class: 'btn primary', href: '#/caesar', text: 'ابدأ الآن' }),
+          UI.el('a', { class: 'btn', href: '#/attack', text: 'الهجوم والتحليل' })
+        ])
       ]),
-      UI.el('div', { class: 'algo-list' }, A.map(algoRow))
+
+      UI.el('section', { class: 'sec' }, [
+        UI.el('div', { class: 'sec-head' }, [
+          UI.el('h2', { text: 'الخوارزميات' }),
+          UI.el('p', { text: 'سبع خوارزميات، كل واحدة في صفحة لوحدها.' })
+        ]),
+        UI.el('div', { class: 'group-label', text: 'كلاسيكية' }),
+        UI.el('div', { class: 'pcard-grid' }, classical.map(cipherCard)),
+        UI.el('div', { class: 'group-label', text: 'حديثة' }),
+        UI.el('div', { class: 'pcard-grid four' }, modern.map(cipherCard))
+      ]),
+
+      UI.el('section', { class: 'sec' }, [
+        UI.el('div', { class: 'sec-head' }, [
+          UI.el('h2', { text: 'الهجوم والتحليل' }),
+          UI.el('p', { text: 'ستة هجمات شغالة على الخوارزميات دي.' })
+        ]),
+        UI.el('div', { class: 'pcard-grid mini' }, ATTACKS.map(function (at) {
+          return UI.el('a', { class: 'pcard', href: '#/attack' }, [
+            icon(at.icon),
+            UI.el('h3', { text: at.name })
+          ]);
+        }))
+      ]),
+
+      UI.el('section', { class: 'sec' }, [
+        UI.el('div', { class: 'sec-row' }, [
+          UI.el('div', { class: 'sec-head' }, [
+            UI.el('h2', { text: 'المقارنة' }),
+            UI.el('p', { text: 'نفس النص بالسبع خوارزميات، بالوقت وحجم الخرج.' })
+          ]),
+          UI.el('a', { class: 'btn', href: '#/comparison', text: 'افتح المقارنة' })
+        ])
+      ])
     ]);
   }
 
