@@ -5,18 +5,18 @@
    ============================================================ */
 
 :root {
-  --bg: #081c1f;
-  --bg-deep: #051417;
-  --card: #102a2f;
-  --card-2: #16363b;
-  --well: #05171b;
-  --ink: #f2f8f7;
-  --ink-2: #d8e6e4;
-  --muted: #a8bfbd;
-  --faint: #7d9694;
+  --bg: #0a0b0c;
+  --bg-deep: #070808;
+  --card: #131617;
+  --card-2: #191d1e;
+  --well: #0d0f10;
+  --ink: #eceeed;
+  --ink-2: #cdd2d1;
+  --muted: #98a09e;
+  --faint: #6f7775;
   --line: rgba(238, 245, 244, 0.12);
   --line-2: rgba(238, 245, 244, 0.22);
-  --accent: #86dfae;
+  --accent: #a3d9b8;
   --accent-ink: #04241a;
   --blue: #8bb7d6;
   --warn: #e9c4a4;
@@ -32,8 +32,8 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 18px;
-  line-height: 1.75;
+  font-size: 16px;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -406,3 +406,30 @@ table.tbl th, table.tbl td { white-space: normal; overflow-wrap: anywhere; }
 .algo-card .name { font-size: 20px; }
 .atk-head { font-size: 19px; }
 h1.title { font-size: 42px; }
+
+/* ---------- small, plain headings ---------- */
+h1.title { font-size: 26px; font-weight: 600; letter-spacing: 0; }
+h1.title .en { font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+.home-head { padding: 8px 0 26px; }
+.home-head .title { font-size: 26px; }
+.home-head .lede { font-size: 15.5px; color: var(--muted); margin: 8px 0 0; }
+.page-head { padding: 4px 0 18px; }
+.page-head .lede { font-size: 15.5px; color: var(--muted); margin: 8px 0 0; }
+.algo-card p, .card p, .atk-inner p, .lab-block p { font-size: 15.5px; line-height: 1.75; }
+
+/* ---------- the cipher list: no boxes, just rows ---------- */
+.algo-list { border-top: 1px solid var(--line); }
+.algo-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 15px 2px; border-bottom: 1px solid var(--line);
+  color: var(--ink); text-decoration: none;
+}
+.algo-row:hover { background: rgba(255, 255, 255, .025); text-decoration: none; }
+.algo-row .num { font-family: var(--mono); font-size: 11.5px; color: var(--faint); width: 22px; }
+.algo-row .name { font-size: 17px; font-weight: 600; flex: 1; direction: ltr; }
+.algo-row .sample { font-family: var(--mono); font-size: 12px; color: var(--muted); direction: ltr; }
+.algo-row .chev { color: var(--faint); font-size: 14px; }
+.algo-row:hover .chev { color: var(--accent); }
+
+/* the background layer sits behind a near-black page */
+#bg-live { opacity: .55; }
