@@ -592,7 +592,6 @@
         UI.el('div', { class: 'hero-glow', 'aria-hidden': 'true' }),
         UI.el('p', { class: 'kicker', text: 'Computer Security and Cryptography' }),
         UI.el('h1', { class: 'hero-title', text: h.title }),
-        UI.el('p', { class: 'hero-sub', text: h.sub }),
         UI.el('div', { class: 'hero-actions' }, [
           UI.el('a', { class: 'btn primary', href: '#/caesar', text: h.start }),
           UI.el('a', { class: 'btn', href: '#/attack', text: h.attackBtn })
@@ -689,6 +688,14 @@
     if (mt) mt.addEventListener('click', function () {
       var sb = document.getElementById('sidebar');
       if (sb) sb.classList.toggle('open');
+    });
+    /* the link you are already on still takes you back to the top of the page */
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('[data-route]') : null;
+      if (!a) return;
+      if (a.getAttribute('data-route') !== state.route) return;
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
     window.addEventListener('hashchange', render);
   }
