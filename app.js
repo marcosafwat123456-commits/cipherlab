@@ -590,21 +590,10 @@
     render();
   }
 
-  function setTheme(theme) {
-    state.theme = theme;
-    document.documentElement.setAttribute('data-theme', theme);
-    document.getElementById('theme-toggle').textContent = theme === 'dark' ? '☀' : '☾';
-    try { localStorage.setItem('cipherlab-theme', theme); } catch (e) {}
-  }
-
   function boot() {
-    var savedLang = null, savedTheme = null;
-    try {
-      savedLang = localStorage.getItem('cipherlab-lang');
-      savedTheme = localStorage.getItem('cipherlab-theme');
-    } catch (e) {}
+    var savedLang = null;
+    try { savedLang = localStorage.getItem('cipherlab-lang'); } catch (e) {}
     state.lang = savedLang === 'en' ? 'en' : 'ar';
-    setTheme(savedTheme === 'dark' ? 'dark' : 'light');
     document.documentElement.lang = state.lang;
     document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
 
@@ -613,9 +602,6 @@
 
     document.getElementById('lang-toggle').addEventListener('click', function () {
       setLang(state.lang === 'ar' ? 'en' : 'ar');
-    });
-    document.getElementById('theme-toggle').addEventListener('click', function () {
-      setTheme(state.theme === 'dark' ? 'light' : 'dark');
     });
     var mt = document.getElementById('menu-toggle');
     if (mt) mt.addEventListener('click', function () {
