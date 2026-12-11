@@ -124,7 +124,7 @@ window.CONTENT = {
   home: {
     ar: {
       simpleTitle: 'معمل التشفير',
-      simpleSub: 'سبع خوارزميات تشفير. اختار واحدة من تحت، اكتب النص، وشوف النتيجة على طول. ولو حبيت تفهم أعمق، كل صفحة فيها الخطوات والشرح وأسئلة المناقشة.',
+      simpleSub: 'سبع خوارزميات. اختار واحدة، اكتب النص، وشوف النتيجة.',
       eyebrow: 'مشروع مادة Computer Security & Cryptography — 15 درجة',
       title: 'سبع خوارزميات تشفير، <span class="grad">مكشوفة من جوه</span>',
       sub: 'مش مجرد نماذج تشفير: كل خوارزمية بتشتغل قدامك خطوة بخطوة — الجولات، المصفوفات، المفاتيح الفرعية — ومعاها هجوم حقيقي يوضح ليه الشيفرات القديمة وقعت والحديثة صمدت.',
@@ -297,7 +297,7 @@ window.CONTENT = {
     en: {
       title: 'Attacks',
       arName: 'How the ciphers are broken',
-      lede: 'This section shows the difference between a cipher that works and a cipher that is secure. Every attack here runs live on the data in the page.',
+      lede: 'Six attacks that run live in the page.',
       caesarTitle: '1) Breaking Caesar',
       caesarSub: 'Paste a Caesar ciphertext and the site tries all 25 shifts, scoring each by how close it is to English (chi-squared over letter frequencies). Best score wins.',
       caesarCipher: 'Ciphertext',

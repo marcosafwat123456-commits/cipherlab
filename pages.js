@@ -141,6 +141,29 @@
     var t = H.t, el = H.el, ar = H.state.lang === 'ar';
     var d = window.CONTENT.attack[H.state.lang];
 
+    /* attack rows: icon + name, the working demo opens underneath */
+    var ATK_ICONS = {
+      key: '<circle cx="7.5" cy="7.5" r="3.6"/><path d="M10.2 10.2l7 7M14.4 14.4l2.2 2.2"/>',
+      bars: '<path d="M4 19V12M9.3 19V5M14.6 19v-9M20 19V8"/>',
+      grid: '<rect x="4" y="4" width="6.4" height="6.4" rx="1"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="1"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="1"/><rect x="13.6" y="13.6" width="6.4" height="6.4" rx="1"/>',
+      lock: '<rect x="4.5" y="10" width="15" height="9.5" rx="2"/><path d="M8.2 10V7.2a3.8 3.8 0 017.6 0V10"/>',
+      scale: '<path d="M3 13h18M6.5 13v-3M11 13V9.6M15.5 13v-3M20 13V9.6"/>',
+      hash: '<path d="M9.4 3.5L7.4 20.5M16.6 3.5l-2 17M4 9h16M3 15h16"/>'
+    };
+    function atkRow(icon, title, kids) {
+      var head = el('button', { class: 'atk-head', type: 'button' }, [
+        el('span', { class: 'atk-ico', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + ATK_ICONS[icon] + '</svg>' }),
+        el('span', { class: 'atk-name', text: title }),
+        el('span', { class: 'atk-mark', text: '+' })
+      ]);
+      var row = el('div', { class: 'atk' }, [
+        head,
+        el('div', { class: 'atk-body' }, [el('div', { class: 'atk-inner' }, kids)])
+      ]);
+      head.addEventListener('click', function () { row.classList.toggle('open'); });
+      return row;
+    }
+
     /* ---- 1. Caesar brute force ---- */
     var caesarPlain = 'THE SECRET MESSAGE IS HIDDEN IN THE GARDEN BEHIND THE OLD STONE WALL';
     var caesarCipher = CL.caesar.encrypt(caesarPlain, 7).output;
@@ -171,8 +194,7 @@
     }
     cText.addEventListener('input', breakCaesar);
 
-    var caesarSection = H.panel(d.caesarTitle, null, [
-      el('p', { class: 'muted small', text: d.caesarSub }),
+    var caesarSection = atkRow('key', d.caesarTitle, [
       H.field(d.caesarCipher, cText),
       el('div', { class: 'btn-row', style: 'margin-bottom:14px' }, [H.btn(d.caesarBtn, 'primary', breakCaesar)]),
       cResult,
@@ -206,13 +228,11 @@
       pfCharts.appendChild(el('div', { class: 'spacer' }));
       pfCharts.appendChild(el('div', { class: 'callout warn' }, [
         el('strong', { text: ar ? 'الفرق' : 'The difference' }),
-        el('p', { text: d.playfairNote })
       ]));
     }
     pfText.addEventListener('input', function () { clearTimeout(pfText._t); pfText._t = setTimeout(comparePlayfair, 350); });
 
-    var playfairSection = H.panel(d.playfairTitle, null, [
-      el('p', { class: 'muted small', text: d.playfairSub }),
+    var playfairSection = atkRow('bars', d.playfairTitle, [
       H.field(d.playfairPlain, pfText),
       el('div', { class: 'btn-row', style: 'margin-bottom:14px' }, [H.btn(d.playfairBtn, 'primary', comparePlayfair)]),
       pfCharts
@@ -262,8 +282,7 @@
       ]));
     }
 
-    var hillSection = H.panel(d.hillTitle, null, [
-      el('p', { class: 'muted small', text: d.hillSub }),
+    var hillSection = atkRow('grid', d.hillTitle, [
       el('div', { class: 'grid-2' }, [
         H.field(d.hillPlain, hillPlain),
         H.field(d.hillCipher, hillCipher)
@@ -293,8 +312,7 @@
       ]));
     }
 
-    var rsaSection = H.panel(d.rsaTitle, null, [
-      el('p', { class: 'muted small', text: d.rsaSub }),
+    var rsaSection = atkRow('lock', d.rsaTitle, [
       el('div', { class: 'btn-row', style: 'margin-bottom:14px' }, [H.btn(d.rsaBtn, 'primary', breakRsa)]),
       rsaOut
     ]);
@@ -316,8 +334,7 @@
       return rows;
     }
 
-    var keyspaceSection = H.panel(d.keyspaceTitle, null, [
-      el('p', { class: 'muted small', text: d.keyspaceSub }),
+    var keyspaceSection = atkRow('scale', d.keyspaceTitle, [
       UI.table([d.keyspaceAlgo, d.keyspaceSize, d.keyspaceBits, d.keyspaceTime], keyspaceRows())
     ]);
 
@@ -349,12 +366,10 @@
       hashOut.appendChild(el('div', { class: 'spacer' }));
       hashOut.appendChild(el('div', { class: 'callout ok' }, [
         el('strong', { text: res.changedBits + ' / ' + res.totalBits + ' ' + d.hashChangedBits + ' — ' + res.percent.toFixed(1) + '%' }),
-        el('p', { text: d.hashNote })
       ]));
     }
 
-    var hashSection = H.panel(d.hashTitle, null, [
-      el('p', { class: 'muted small', text: d.hashSub }),
+    var hashSection = atkRow('hash', d.hashTitle, [
       H.field(ar ? 'الرسالة' : 'Message', hashText),
       el('div', { class: 'btn-row', style: 'margin-bottom:14px' }, [H.btn(d.hashBtn, 'primary', avalanche)]),
       hashOut

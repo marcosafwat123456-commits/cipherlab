@@ -550,11 +550,40 @@
       { id: 'discussion', t: t('discussion'), d: ar ? 'أسئلة وأجوبة للتحضير' : 'Questions and answers to prepare' }
     ];
 
+    /* the one moving element: the word CIPHERLAB being encrypted, quietly */
+    var liveWord = UI.el('span', { class: 'live-word', text: 'CIPHERLAB' });
+    var liveTag = UI.el('span', { class: 'live-tag', text: 'plain' });
+    var frames = [['plain', 'CIPHERLAB']];
+    function addFrame(tag, fn) {
+      try {
+        var v = fn();
+        if (v) frames.push([tag, String(v)]);
+      } catch (e) { /* engine unavailable, skip the frame */ }
+    }
+    addFrame('Caesar +7', function () { return CL.caesar.encrypt('CIPHERLAB', 7).output; });
+    addFrame('Playfair', function () { return CL.playfair.encrypt('CIPHERLAB', 'CIPHER').output; });
+    addFrame('DES', function () { return CL.des.encrypt('CIPHERLAB', '12345678').output.slice(0, 16).toUpperCase() + '...'; });
+    addFrame('AES-128', function () { return CL.aes.encrypt('CIPHERLAB', 'Thats my Kung Fu').output.slice(0, 16).toUpperCase() + '...'; });
+    addFrame('SHA-256', function () { return CL.hashing.sha256('CIPHERLAB').slice(0, 16).toUpperCase() + '...'; });
+    if (frames.length > 1) {
+      var liveIdx = 0;
+      state.timers.push(setInterval(function () {
+        liveIdx = (liveIdx + 1) % frames.length;
+        liveWord.classList.add('fade');
+        setTimeout(function () {
+          liveWord.textContent = frames[liveIdx][1];
+          liveTag.textContent = frames[liveIdx][0];
+          liveWord.classList.remove('fade');
+        }, 380);
+      }, 3000));
+    }
+
     return UI.el('div', null, [
       UI.el('div', { class: 'band' }, [
         UI.el('div', { class: 'section-label', text: 'Computer Security & Cryptography' }),
         UI.el('h1', { class: 'title', text: h.simpleTitle }),
-        UI.el('p', { class: 'lede', text: h.simpleSub })
+        UI.el('p', { class: 'lede', text: h.simpleSub }),
+        UI.el('div', { class: 'live-strip' }, [UI.el('span', { class: 'live-dot' }), liveTag, liveWord])
       ]),
       UI.el('div', { class: 'section-label', text: ar ? 'الشيفرات الكلاسيكية' : 'Classical ciphers' }),
       UI.el('div', { class: 'grid grid-3' }, ['caesar', 'playfair', 'hill'].map(function (id) { return algoCard(byId[id]); })),

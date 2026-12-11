@@ -5,23 +5,23 @@
    ============================================================ */
 
 :root {
-  --bg: #0b1a20;
-  --bg-deep: #08151a;
-  --card: #122831;
-  --card-2: #17323c;
-  --well: #0a1e25;
+  --bg: #071a1d;
+  --bg-deep: #051417;
+  --card: #0d262b;
+  --card-2: #123035;
+  --well: #05171b;
   --ink: #eef5f4;
   --ink-2: #cfdedd;
   --muted: #9cb3b2;
   --faint: #7d9694;
   --line: rgba(238, 245, 244, 0.12);
   --line-2: rgba(238, 245, 244, 0.22);
-  --accent: #8fdcb2;
-  --accent-ink: #06231a;
-  --blue: #9dc3e6;
+  --accent: #77d59e;
+  --accent-ink: #04241a;
+  --blue: #8bb7d6;
   --warn: #e9c4a4;
   --mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-  --sans: "Plex Arabic", "Segoe UI", Tahoma, sans-serif;
+  --sans: "Cairo", "Segoe UI", Tahoma, sans-serif;
   --max: 1080px;
 }
 
@@ -366,3 +366,50 @@ table.tbl th, table.tbl td { white-space: normal; overflow-wrap: anywhere; }
 .team-cards .card { direction: ltr; text-align: left; }
 .team-cards .card h4, .team-cards .card p { unicode-bidi: isolate; }
 .team-cards .card h4 { font-size: 16px; }
+
+/* ---------- attack list: one row per attack, demo opens underneath ---------- */
+.atk { border-bottom: 1px solid var(--line); }
+.atk-head {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 15px 2px; background: none; border: 0; color: var(--ink);
+  font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; text-align: start;
+}
+.atk-head:hover { color: var(--accent); }
+.atk-ico {
+  flex: 0 0 auto; width: 30px; height: 30px; padding: 5px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--accent); border: 1px solid var(--line-2); border-radius: 8px;
+}
+.atk-ico svg { width: 100%; height: 100%; display: block; }
+.atk-name { flex: 1; }
+.atk-mark { color: var(--faint); font-weight: 400; font-size: 19px; transition: transform .3s ease; }
+.atk.open .atk-mark { transform: rotate(45deg); color: var(--accent); }
+.atk-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .34s ease; }
+.atk.open .atk-body { grid-template-rows: 1fr; }
+.atk-inner { overflow: hidden; }
+.atk-inner > :last-child { padding-bottom: 20px; }
+
+/* ---------- the live strip on the home page ---------- */
+.live-strip {
+  display: flex; align-items: center; gap: 10px; margin-top: 22px;
+  font-size: 13px; color: var(--muted); letter-spacing: .02em;
+}
+.live-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(119, 213, 158, .5); animation: livePulse 3s ease-in-out infinite;
+}
+.live-tag { color: var(--faint); }
+.live-word {
+  font-family: var(--mono); font-size: 13.5px; letter-spacing: .1em;
+  color: var(--ink-2); transition: opacity .38s ease; min-height: 1.4em;
+}
+.live-word.fade { opacity: 0; }
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(119, 213, 158, .45); }
+  50% { box-shadow: 0 0 0 5px rgba(119, 213, 158, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-dot { animation: none; }
+  .live-word { transition: none; }
+  .atk-body { transition: none; }
+}

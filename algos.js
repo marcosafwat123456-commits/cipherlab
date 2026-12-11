@@ -15,7 +15,7 @@ window.ALGOS = [
     keyspace: { ar: '25 مفتاح', en: '25 keys' },
     lede: {
       ar: 'أقدم شيفرة استبدال معروفة: كل حرف بيتزحزح عدد ثابت من الخطوات. أسهل حاجة تتخيلها، وأسهل حاجة تتكسر.',
-      en: 'The oldest known substitution cipher: every letter shifts by a fixed number of steps. The simplest thing to imagine, and the easiest to break.'
+      en: 'Every letter shifts by a fixed number of steps. The simplest cipher there is.'
     },
     tags: {
       ar: ['استبدال', 'مفتاح = رقم', 'منهجية يوليوس قيصر', 'مكسورة بالبحث الشامل'],
@@ -66,7 +66,7 @@ window.ALGOS = [
     keyspace: { ar: '25! احتمال', en: '25! squares' },
     lede: {
       ar: 'أول شيفرة بتشفّر حرفين مع بعض (Digraph). استخدمتها بريطانيا في الحرب العالمية الأولى، وفضلت مستخدمة لعقود — لكنها لسه بتتكسر بنص طويل.',
-      en: 'The first cipher to encrypt two letters at a time. Britain used it in the First World War and it stayed in service for decades — yet a long enough text still breaks it.'
+      en: 'Two letters at a time on a 5x5 square, so single-letter frequencies disappear.'
     },
     tags: {
       ar: ['مربع 5×5', 'J = I', 'حشو X', 'بتخفي تكرار الحروف'],
@@ -117,7 +117,7 @@ window.ALGOS = [
     keyspace: { ar: '26⁴ لمصفوفة 2×2', en: '26⁴ for a 2×2 key' },
     lede: {
       ar: 'شيفرة بتحوّل الحروف لأرقام وتضربهم في مصفوفة. أول شيفرة polygraphic عملية، وأول واحدة فيها فكرة الـ diffusion — وأول واحدة تتكسر بجبر خطي.',
-      en: 'Letters become numbers and get multiplied by a matrix. The first practical polygraphic cipher, the first with real diffusion — and the first broken by linear algebra.'
+      en: 'Letters become numbers and get multiplied by a matrix mod 26.'
     },
     tags: {
       ar: ['مصفوفة ومعكوسها', 'mod 26', 'Diffusion', 'بتتكسر بـ known plaintext'],
@@ -168,7 +168,7 @@ window.ALGOS = [
     keyspace: { ar: '2⁵⁶', en: '2⁵⁶' },
     lede: {
       ar: 'المعيار الرسمي من 1977 لحد 2001. شبكة Feistel بـ16 جولة ومفتاح 56 بت فعلي — تصميم عبقرية وقّفته مساحة مفاتيح صغيرة.',
-      en: 'The official standard from 1977 to 2001. A 16-round Feistel network with an effective 56-bit key — a brilliant design stopped by a small key space.'
+      en: 'Sixteen Feistel rounds on 64-bit blocks with a 56-bit key.'
     },
     tags: {
       ar: ['16 جولة', 'شبكة Feistel', '8 صناديق S', 'مفتاح 56 بت'],
@@ -219,7 +219,7 @@ window.ALGOS = [
     keyspace: { ar: 'تحليل n', en: 'Factoring n' },
     lede: {
       ar: 'تشفير بمفتاحين: واحد علني وواحد سري. أساسه إن تحليل عدد كبير لعوامله الأولية صعب — وده اللي بيخلي المفتاح العلني آمن.',
-      en: 'Encryption with two keys: one public, one private. It rests on integer factorisation being hard, which is what makes publishing the public key safe.'
+      en: 'Two keys, one public and one private, resting on how hard n is to factor.'
     },
     tags: {
       ar: ['مفتاح عام/خاص', 'نظرية أويلر', 'Factorization', 'بطيئة على البيانات'],
@@ -270,7 +270,7 @@ window.ALGOS = [
     keyspace: { ar: '2¹²⁸ / 2²⁵⁶', en: '2¹²⁸ / 2²⁵⁶' },
     lede: {
       ar: 'المعيار الحالي في كل مكان: HTTPS، الواي فاي، الموبايل، البنوك. بلوك 128 بت، ومفاتيح 128/192/256، وكل جولة بتخلط كل بايت في كل حاجة.',
-      en: 'The current standard everywhere: HTTPS, Wi-Fi, phones, banks. A 128-bit block, 128/192/256-bit keys, and every round mixes every byte with everything else.'
+      en: '128-bit blocks, four steps per round, ten rounds for a 128-bit key.'
     },
     tags: {
       ar: ['10/12/14 جولة', 'مصفوفة الحالة 4×4', 'S-box غير خطي', 'المعيار الحالي'],
@@ -321,7 +321,7 @@ window.ALGOS = [
     keyspace: { ar: 'مفيش مفتاح', en: 'No key' },
     lede: {
       ar: 'مش تشفير: دالة في اتجاه واحد بتحوّل أي بيانات لبصمة 256 بت. أساس كلمات السر، والتوقيعات، والتأكد من إن الملفات مش اتغيرت.',
-      en: 'Not encryption: a one-way function turning any data into a 256-bit fingerprint. The basis of password storage, signatures and file integrity.'
+      en: 'One-way: any input becomes a fixed 256-bit fingerprint.'
     },
     tags: {
       ar: ['256 بت', 'اتجاه واحد', 'Avalanche', 'مفيش مفتاح'],
