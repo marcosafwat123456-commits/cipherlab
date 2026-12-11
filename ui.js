@@ -40,16 +40,19 @@
 
   /* ---------- trace ---------- */
 
-  UI.table = function (head, rows, caption) {
+  UI.table = function (head, rows, caption, opts) {
+    opts = opts || {};
+    var monoCols = opts.mono || [];
     var thead = UI.el('thead', null, UI.el('tr', null, head.map(function (h) { return UI.el('th', { text: String(h) }); })));
     var tbody = UI.el('tbody', null, rows.map(function (r) {
-      return UI.el('tr', null, r.map(function (c) {
+      return UI.el('tr', null, r.map(function (c, ci) {
         var text = String(c === null || c === undefined ? '' : c);
         var long = text.length > 60;
-        return UI.el('td', { class: long ? 'wrap' : '', title: long ? text : null }, text);
+        var cls = (long ? 'wrap ' : '') + (monoCols.indexOf(ci) > -1 ? 'mono-cell' : '');
+        return UI.el('td', { class: cls.trim(), title: long ? text : null }, text);
       }));
     }));
-    var t = UI.el('table', { class: 'tbl' }, [thead, tbody]);
+    var t = UI.el('table', { class: 'tbl' + (opts.cls ? ' ' + opts.cls : '') }, [thead, tbody]);
     if (caption) t.appendChild(UI.el('caption', { text: caption }));
     return UI.el('div', { class: 'tbl-wrap' }, t);
   };

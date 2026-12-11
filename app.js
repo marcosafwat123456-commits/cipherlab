@@ -514,15 +514,15 @@
       (ICON[name] || ICON.shift) + '</svg>' });
   }
 
-  /* one short Arabic line per cipher: what it does, nothing more */
+  /* one short line per cipher, in both languages: what it does, nothing more */
   var HOME_LINE = {
-    caesar: 'إزاحة ثابتة لكل حرف.',
-    playfair: 'بيشفّر حرفين مع بعض.',
-    hill: 'ضرب مصفوفات على الحروف.',
-    des: '56 بت، 16 دورة.',
-    aes: '128 بت، حالة 4×4.',
-    rsa: 'مفتاح عام ومفتاح خاص.',
-    hash: 'اتجاه واحد، مفيش رجوع.'
+    caesar: { ar: 'إزاحة ثابتة لكل حرف.', en: 'A fixed shift for every letter.' },
+    playfair: { ar: 'بيشفّر حرفين مع بعض.', en: 'Two letters at a time.' },
+    hill: { ar: 'ضرب مصفوفات على الحروف.', en: 'Matrix maths on the letters.' },
+    des: { ar: '56 بت، 16 دورة.', en: '56-bit key, 16 rounds.' },
+    aes: { ar: '128 بت، حالة 4×4.', en: '128-bit block, 4×4 state.' },
+    rsa: { ar: 'مفتاح عام ومفتاح خاص.', en: 'One public, one private key.' },
+    hash: { ar: 'اتجاه واحد، مفيش رجوع.', en: 'One way, no way back.' }
   };
   var HOME_ICON = {
     caesar: 'shift', playfair: 'pair', hill: 'matrix',
@@ -530,23 +530,58 @@
   };
 
   var ATTACKS = [
-    { name: 'كسر Caesar', icon: 'slash' },
-    { name: 'تحليل التكرار', icon: 'bars' },
-    { name: 'مفتاح Hill', icon: 'matrix' },
-    { name: 'RSA صغير', icon: 'key' },
-    { name: 'مساحة المفاتيح', icon: 'dots' },
-    { name: 'Hashing', icon: 'hash' }
+    { ar: 'كسر Caesar', en: 'Breaking Caesar', icon: 'slash' },
+    { ar: 'تحليل التكرار', en: 'Frequency analysis', icon: 'bars' },
+    { ar: 'مفتاح Hill', en: 'Hill key recovery', icon: 'matrix' },
+    { ar: 'RSA صغير', en: 'Small RSA', icon: 'key' },
+    { ar: 'مساحة المفاتيح', en: 'Key space', icon: 'dots' },
+    { ar: 'Hashing', en: 'Hashing', icon: 'hash' }
   ];
+
+  /* every word on the home page, in both languages */
+  var HOME_TEXT = {
+    ar: {
+      title: 'معمل التشفير',
+      sub: 'سبع خوارزميات تشفير شغالة، وهجمات حقيقية عليها.',
+      start: 'ابدأ الآن',
+      attackBtn: 'الهجوم والتحليل',
+      algos: 'الخوارزميات',
+      algosSub: 'سبع خوارزميات، كل واحدة في صفحة لوحدها.',
+      classical: 'كلاسيكية',
+      modern: 'حديثة',
+      atk: 'الهجوم والتحليل',
+      atkSub: 'ستة هجمات شغالة على الخوارزميات دي.',
+      cmp: 'المقارنة',
+      cmpSub: 'نفس النص بالسبع خوارزميات، بالوقت وحجم الخرج.',
+      cmpBtn: 'افتح المقارنة'
+    },
+    en: {
+      title: 'CipherLab',
+      sub: 'Seven ciphers running live, and real attacks on them.',
+      start: 'Start now',
+      attackBtn: 'Attacks and analysis',
+      algos: 'Algorithms',
+      algosSub: 'Seven ciphers, each on its own page.',
+      classical: 'Classical',
+      modern: 'Modern',
+      atk: 'Attacks and analysis',
+      atkSub: 'Six attacks that actually run on these ciphers.',
+      cmp: 'Comparison',
+      cmpSub: 'The same text through all seven, with time and output size.',
+      cmpBtn: 'Open the comparison'
+    }
+  };
 
   function cipherCard(a) {
     return UI.el('a', { class: 'pcard', href: '#/' + a.id }, [
       icon(HOME_ICON[a.id] || 'shift'),
       UI.el('h3', { text: a.name }),
-      UI.el('p', { text: HOME_LINE[a.id] || '' })
+      UI.el('p', { text: L(HOME_LINE[a.id]) })
     ]);
   }
 
   function homePage() {
+    var h = HOME_TEXT[state.lang];
     var byId = {};
     A.forEach(function (a) { byId[a.id] = a; });
     var classical = ['caesar', 'playfair', 'hill'].map(function (id) { return byId[id]; });
@@ -556,34 +591,34 @@
       UI.el('section', { class: 'hero' }, [
         UI.el('div', { class: 'hero-glow', 'aria-hidden': 'true' }),
         UI.el('p', { class: 'kicker', text: 'Computer Security and Cryptography' }),
-        UI.el('h1', { class: 'hero-title', text: 'معمل التشفير' }),
-        UI.el('p', { class: 'hero-sub', text: 'سبع خوارزميات تشفير شغالة، وهجمات حقيقية عليها.' }),
+        UI.el('h1', { class: 'hero-title', text: h.title }),
+        UI.el('p', { class: 'hero-sub', text: h.sub }),
         UI.el('div', { class: 'hero-actions' }, [
-          UI.el('a', { class: 'btn primary', href: '#/caesar', text: 'ابدأ الآن' }),
-          UI.el('a', { class: 'btn', href: '#/attack', text: 'الهجوم والتحليل' })
+          UI.el('a', { class: 'btn primary', href: '#/caesar', text: h.start }),
+          UI.el('a', { class: 'btn', href: '#/attack', text: h.attackBtn })
         ])
       ]),
 
       UI.el('section', { class: 'sec' }, [
         UI.el('div', { class: 'sec-head' }, [
-          UI.el('h2', { text: 'الخوارزميات' }),
-          UI.el('p', { text: 'سبع خوارزميات، كل واحدة في صفحة لوحدها.' })
+          UI.el('h2', { text: h.algos }),
+          UI.el('p', { text: h.algosSub })
         ]),
-        UI.el('div', { class: 'group-label', text: 'كلاسيكية' }),
+        UI.el('div', { class: 'group-label', text: h.classical }),
         UI.el('div', { class: 'pcard-grid' }, classical.map(cipherCard)),
-        UI.el('div', { class: 'group-label', text: 'حديثة' }),
+        UI.el('div', { class: 'group-label', text: h.modern }),
         UI.el('div', { class: 'pcard-grid four' }, modern.map(cipherCard))
       ]),
 
       UI.el('section', { class: 'sec' }, [
         UI.el('div', { class: 'sec-head' }, [
-          UI.el('h2', { text: 'الهجوم والتحليل' }),
-          UI.el('p', { text: 'ستة هجمات شغالة على الخوارزميات دي.' })
+          UI.el('h2', { text: h.atk }),
+          UI.el('p', { text: h.atkSub })
         ]),
         UI.el('div', { class: 'pcard-grid mini' }, ATTACKS.map(function (at) {
           return UI.el('a', { class: 'pcard', href: '#/attack' }, [
             icon(at.icon),
-            UI.el('h3', { text: at.name })
+            UI.el('h3', { text: L(at) })
           ]);
         }))
       ]),
@@ -591,10 +626,10 @@
       UI.el('section', { class: 'sec' }, [
         UI.el('div', { class: 'sec-row' }, [
           UI.el('div', { class: 'sec-head' }, [
-            UI.el('h2', { text: 'المقارنة' }),
-            UI.el('p', { text: 'نفس النص بالسبع خوارزميات، بالوقت وحجم الخرج.' })
+            UI.el('h2', { text: h.cmp }),
+            UI.el('p', { text: h.cmpSub })
           ]),
-          UI.el('a', { class: 'btn', href: '#/comparison', text: 'افتح المقارنة' })
+          UI.el('a', { class: 'btn', href: '#/comparison', text: h.cmpBtn })
         ])
       ])
     ]);
@@ -630,9 +665,9 @@
   }
 
   function setLang(lang) {
+    /* the layout stays exactly where it is; only the words change language */
     state.lang = lang;
     document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     try { localStorage.setItem('cipherlab-lang', lang); } catch (e) {}
     buildChrome();
     render();
@@ -643,7 +678,6 @@
     try { savedLang = localStorage.getItem('cipherlab-lang'); } catch (e) {}
     state.lang = savedLang === 'en' ? 'en' : 'ar';
     document.documentElement.lang = state.lang;
-    document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
 
     buildChrome();
     render();

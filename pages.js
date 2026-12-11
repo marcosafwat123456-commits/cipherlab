@@ -54,7 +54,8 @@
     var rsaKey = CL.rsa.generate(512);
     var KEYS = { caesar: 7, playfair: 'CIPHERLAB', hill: '3 3 2 5', des: '12345678', aes: 'Thats my Kung Fu', rsa: rsaKey };
 
-    var text = H.ta('MARCO SAFWAT CYBER2', 'mono', 2);
+    var text = H.ta('', 'mono', 2);
+    text.placeholder = H.state.lang === 'ar' ? 'اكتب النص هنا' : 'Type your text here';
     var tableBox = el('div');
     var barsBox = el('div');
 
@@ -75,20 +76,26 @@
 
     function run() {
       var value = text.value || '';
+      if (!value.trim()) {
+        UI.clear(tableBox);
+        tableBox.appendChild(el('p', { class: 'small dim', style: 'margin:0', text: H.state.lang === 'ar'
+          ? 'اكتب نص في الخانة فوق، والجدول هيتغير معاك.'
+          : 'Type some text in the box above and the table fills in.' }));
+        UI.clear(barsBox);
+        resultLabel.style.display = 'none';
+        speedBox.style.display = 'none';
+        return;
+      }
+      resultLabel.style.display = '';
+      speedBox.style.display = '';
       /* warm up the JIT so the first measured algorithm is not penalised */
       window.ALGOS.forEach(function (a) { runOne(a.id, value.slice(0, 8)); });
       var rows = [], bars = [];
       window.ALGOS.forEach(function (a) {
         var r = runOne(a.id, value);
-        var keyLabel = a.id === 'caesar' ? String(KEYS.caesar)
-          : a.id === 'rsa' ? 'n = ' + KEYS.rsa.n.toString().length + ' digits'
-          : a.id === 'hash' ? '—' : String(KEYS[a.id]);
         rows.push([
           a.name,
-          L(a.type),
-          keyLabel,
-          r.err ? '—' : UI.short(r.out, 34),
-          r.err ? '—' : String(r.out.length),
+          r.err ? '—' : UI.short(r.out, 26),
           UI.ms(r.ms),
           L(a.statusLabel)
         ]);
@@ -96,13 +103,22 @@
       });
       UI.clear(tableBox);
       tableBox.appendChild(UI.table(
-        [d.tableAlgo, d.tableType, d.tableKey, d.tableOut, d.tableSize, d.tableTime, d.tableStatus],
+        [d.tableAlgo, d.tableOut, d.tableTime, d.tableStatus],
         rows,
-        H.state.lang === 'ar' ? 'الخرج مختصر للعرض — الخرج الكامل في صفحة كل خوارزمية.' : 'Output truncated for display — full output on each algorithm page.'
+        '',
+        { cls: 'cmp', mono: [1] }
       ));
       UI.clear(barsBox);
       barsBox.appendChild(UI.bars(bars));
     }
+
+    var resultLabel = el('div', { class: 'small dim', style: 'margin:16px 0 8px', text: H.state.lang === 'ar'
+      ? 'النتيجة: نفس النص بالسبع خوارزميات'
+      : 'Result: the same text through all seven' });
+    var speedBox = el('div', null, [
+      el('h2', { class: 'section-title', text: H.state.lang === 'ar' ? 'وقت التشفير' : 'Encryption time' }),
+      H.panel(null, null, [barsBox, el('div', { class: 'small dim', style: 'margin-top:10px', text: d.speedSub })])
+    ]);
 
     var debounce = null;
     text.addEventListener('input', function () {
@@ -122,15 +138,10 @@
         text,
         el('div', { class: 'btn-row', style: 'margin-top:12px' }, [H.btn(d.run, 'primary', run)]),
         el('div', { class: 'spacer' }),
-        tableBox,
-        el('p', { class: 'small dim', style: 'margin:10px 0 0', text: H.state.lang === 'ar'
-          ? 'طول الخرج بالحروف — DES و AES و RSA خرجهم Hex، فكل بايت = حرفين.'
-          : 'Output length in characters — DES, AES and RSA output hex, so one byte is two characters.' })
+        resultLabel,
+        tableBox
       ]),
-      el('h2', { class: 'section-title', text: d.speedTitle }),
-      H.panel(H.state.lang === 'ar' ? 'وقت التشفير' : 'Encryption time', null, [barsBox, el('div', { class: 'small dim', style: 'margin-top:10px', text: d.speedSub })]),
-      el('h2', { class: 'section-title', text: H.state.lang === 'ar' ? 'قراءة الأرقام' : 'Reading the numbers' }),
-      H.cards(d.notes, 3)
+      speedBox
     ]);
     setTimeout(run, 0);
     return node;

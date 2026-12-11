@@ -648,6 +648,20 @@ html[dir="ltr"] .pcard h3 { text-align: left; }
   .sec { padding: 32px 0; }
 }
 
+/* ---------- the comparison table reads like prose, only the output is mono ---------- */
+table.tbl.cmp { font-family: var(--sans); font-size: 14px; direction: rtl; }
+table.tbl.cmp th { font-size: 12.5px; }
+table.tbl.cmp th, table.tbl.cmp td { padding: 10px 14px; }
+table.tbl.cmp td.mono-cell { font-family: var(--mono); font-size: 12.5px; direction: ltr; color: var(--ink-2); }
+
+/* ---------- the bar at the top stays with you while the page scrolls ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--bg-deep);
+  box-shadow: 0 1px 0 rgba(126, 224, 186, .1);
+}
+.rail { top: 84px; }
+
 @media (prefers-reduced-motion: reduce) {
   .logo .rings, .hero-glow, body::after { animation: none !important; }
 }
