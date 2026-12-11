@@ -54,7 +54,7 @@
     }));
     var t = UI.el('table', { class: 'tbl' + (opts.cls ? ' ' + opts.cls : '') }, [thead, tbody]);
     if (caption) t.appendChild(UI.el('caption', { text: caption }));
-    return UI.el('div', { class: 'tbl-wrap' }, t);
+    return UI.el('div', { class: 'tbl-wrap' + (opts.cls ? ' ' + opts.cls : '') }, t);
   };
 
   UI.grid = function (data, caption, changed) {

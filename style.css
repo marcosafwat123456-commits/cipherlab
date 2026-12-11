@@ -62,6 +62,10 @@ body::after {
   to { transform: translate3d(3%, 2%, 0) scale(1.07); }
 }
 
+/* the page scrolls, but the bar on the right stays out of the design */
+html { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar { width: 0; height: 0; }
+
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -253,6 +257,7 @@ details.step .body { padding: 2px 0 14px; font-size: 14.5px; color: var(--muted)
 
 /* ---------- data ---------- */
 
+.tbl-wrap.cmp { max-height: none; background: rgba(7, 20, 17, .9); }
 .tbl-wrap { overflow: auto; max-height: 380px; border: 1px solid var(--line); border-radius: 8px; margin: 6px 0; }
 table.tbl { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12.5px; direction: ltr; }
 table.tbl th, table.tbl td { padding: 6px 10px; text-align: start; border-bottom: 1px solid var(--line); white-space: nowrap; }
@@ -365,6 +370,10 @@ footer.foot { border-top: 1px solid var(--line); background: var(--bg-deep); }
   .brand .ar { display: none; }
   .logo .mark { width: 28px; height: 28px; }
   .bars .row { grid-template-columns: 90px minmax(0, 1fr) 62px; }
+  table.tbl.cmp { font-size: 12.5px; }
+  table.tbl.cmp th, table.tbl.cmp td { padding: 8px 7px; }
+  table.tbl.cmp td.mono-cell { font-size: 11px; }
+  table.tbl.cmp td:nth-child(3) { white-space: nowrap; }
 }
 
 @media print {
@@ -558,7 +567,7 @@ main > * { animation: pageIn .3s var(--ease) both; }
 
 /* ---------- home: hero ---------- */
 .home { position: relative; }
-.hero { position: relative; padding: 62px 0 54px; text-align: center; }
+.hero { position: relative; padding: 62px 0 54px; text-align: center; overflow-x: clip; }
 .hero-glow {
   position: absolute; inset: -90px -14% auto -14%; height: 460px; z-index: 0; pointer-events: none;
   background:
