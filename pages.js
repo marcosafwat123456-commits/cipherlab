@@ -1,6 +1,6 @@
 /* ============================================================
    CipherLab — the lab pages: comparison, attacks, architecture,
-   discussion guide. Each builder receives the shell helpers (H).
+   architecture. Each builder receives the shell helpers (H).
    ============================================================ */
 (function () {
   'use strict';
@@ -300,7 +300,11 @@
       var ms = CL.now() - t0;
       var enc = CL.rsa.encrypt('HI', smallKey);
       var recoveredD = CL.bmodInverse(smallKey.e, (fac.p - 1n) * (fac.q - 1n));
-      var broken = CL.rsa.decrypt(enc.output, { n: fac.p * fac.q, e: smallKey.e, d: recoveredD });
+      var broken = CL.rsa.decrypt(enc.output, {
+        p: fac.p, q: fac.q, n: fac.p * fac.q,
+        phi: (fac.p - 1n) * (fac.q - 1n),
+        e: smallKey.e, d: recoveredD
+      });
       UI.clear(rsaOut);
       rsaOut.appendChild(UI.kv([
         [d.rsaN, smallKey.n.toString()],
@@ -418,7 +422,7 @@
       '├── content.js      ' + (ar ? 'نصوص الصفحات (عربي/إنجليزي)' : 'page copy, both languages'),
       '├── ui.js           ' + (ar ? 'مكوّنات العرض' : 'render helpers'),
       '├── app.js          ' + (ar ? 'التوجيه وصفحات الخوارزميات' : 'routing and algorithm pages'),
-      '├── pages.js        ' + (ar ? 'المقارنة والهجوم والمناقشة' : 'comparison, attacks, guide'),
+      '├── pages.js        ' + (ar ? 'المقارنة والهجوم' : 'comparison, attacks, guide'),
       '├── tests.js        ' + (ar ? 'اختبارات Test Vectors' : 'test vectors (node tests.js)'),
       '└── README.md'
     ].join('\n');
@@ -486,55 +490,6 @@
     return node;
   };
 
-  /* ==================== discussion ==================== */
-  P.discussion = function (H) {
-    var el = H.el, ar = H.state.lang === 'ar';
-    var d = window.CONTENT.discussion[H.state.lang];
-
-    var perAlgo = el('div', { class: 'grid-2' }, window.ALGOS.map(function (a) {
-      return el('div', { class: 'card' }, [
-        el('div', { class: 'kicker', text: a.num + ' · ' + a.name }),
-        el('p', { style: 'color:var(--text);margin-top:6px', text: H.L(a.memorize) }),
-        el('a', { href: '#/' + a.id, class: 'small', style: 'color:var(--cyan);text-decoration:none', text: ar ? 'افتح الصفحة ←' : 'Open the page →' })
-      ]);
-    }));
-
-    var node = el('div', null, [
-      H.pageHead({
-        num: '11',
-        title: d.title,
-        ar: d.arName,
-        lede: d.lede,
-        tags: [{ text: ar ? 'ورقة تحضير' : 'Prep sheet', cls: 'info' }]
-      }),
-      el('h2', { class: 'section-title', text: d.generalTitle }),
-      el('div', { class: 'qa' }, d.general.map(function (q) {
-        return el('div', { class: 'q' }, [
-          el('div', { class: 'ask', text: q.q }),
-          el('div', { class: 'ans', text: q.a })
-        ]);
-      })),
-      el('h2', { class: 'section-title', text: d.perAlgoTitle }),
-      el('p', { class: 'muted small', text: d.perAlgoSub }),
-      el('div', { class: 'spacer' }),
-      perAlgo,
-      el('h2', { class: 'section-title', text: d.teamTitle }),
-      el('p', { class: 'muted small', text: d.teamSub }),
-      el('div', { class: 'spacer' }),
-      el('div', { class: 'team-cards' }, [H.cards((window.TEAM || []).map(function (m) {
-        return { h: m.name, p: (m.number ? m.number + ' · ' : '') + m.role };
-      }), 2)]),
-      el('h2', { class: 'section-title', text: d.demoTitle }),
-      H.panel(null, null, [
-        el('ol', { class: 'clean' }, d.demo.map(function (s) { return el('li', { text: s }); }))
-      ]),
-      el('h2', { class: 'section-title', text: d.tipsTitle }),
-      H.panel(null, null, [
-        el('ul', { class: 'clean' }, d.tips.map(function (s) { return el('li', { text: s }); }))
-      ])
-    ]);
-    return node;
-  };
 
   window.PAGE_BUILDERS = P;
 })();

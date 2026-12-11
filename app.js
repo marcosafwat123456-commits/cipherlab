@@ -123,14 +123,13 @@
     { id: 'home', group: 'main' },
     { id: 'comparison', group: 'lab' },
     { id: 'attack', group: 'lab' },
-    { id: 'architecture', group: 'project' },
-    { id: 'discussion', group: 'project' }
+    { id: 'architecture', group: 'project' }
   ];
 
   function routeLabel(id) {
     var map = {
       home: 'home', comparison: 'comparison', attack: 'attack',
-      architecture: 'architecture', discussion: 'discussion'
+      architecture: 'architecture'
     };
     return t(map[id] || id);
   }
@@ -138,7 +137,7 @@
   function buildChrome() {
     var topnav = document.getElementById('topnav');
     UI.clear(topnav);
-    [['home', ''], ['comparison', 'opt'], ['attack', 'opt'], ['discussion', 'opt']].forEach(function (p) {
+    [['home', ''], ['comparison', 'opt'], ['attack', 'opt']].forEach(function (p) {
       topnav.appendChild(UI.el('a', { href: '#/' + p[0], class: p[1], text: routeLabel(p[0]), 'data-route': p[0] }));
     });
     var bs = document.getElementById('brand-sub');
@@ -188,17 +187,6 @@
       UI.el('details', { class: 'block' }, [
         UI.el('summary', { text: t('theory') }),
         UI.el('div', { class: 'inner' }, [cards(L(algo.theory), 2)])
-      ]),
-      UI.el('details', { class: 'block' }, [
-        UI.el('summary', { text: t('defend') }),
-        UI.el('div', { class: 'inner' }, [
-          UI.el('div', { class: 'qa' }, L(algo.defence).map(function (q) {
-            return UI.el('div', { class: 'q' }, [
-              UI.el('div', { class: 'ask', text: q.q }),
-              UI.el('div', { class: 'ans', text: q.a })
-            ]);
-          }))
-        ])
       ])
     ]);
 
@@ -507,22 +495,22 @@
 
   /* small line icons, one per card, drawn as paths so nothing depends on an icon font */
   var ICON = {
-    shift: '<path d="M4 12h11M9.5 7.5L15 12l-5.5 4.5"/>',
-    pair: '<path d="M4 4h5v5H4zM15 4h5v5h-5zM4 15h5v5H4zM15 15h5v5h-5z"/><path d="M9 6.5h6M6.5 9v6M17.5 9v6M9 17.5h6"/>',
-    matrix: '<path d="M8 4H4.5v16H8M16 4h3.5v16H16"/><path d="M9.5 9.5h5M9.5 12h5M9.5 14.5h5"/>',
-    swap: '<path d="M4 9h13l-3-3M20 15H7l3 3"/>',
-    grid: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
-    key: '<path d="M14.5 9.5a3.5 3.5 0 1 1-4.6 3.3L4 18.7V21h2.4l.9-.9v-2.2h2.2v-2.2h2.2l1.2-1.2a3.5 3.5 0 0 0 1.6-5z"/>',
-    hash: '<path d="M9.5 4L7.5 20M16.5 4l-2 16M4.5 9h16M3.5 15h16"/>',
-    shieldX: '<path d="M12 3.5l7 2.8v5.6c0 4.4-2.9 7.4-7 8.9-4.1-1.5-7-4.5-7-8.9V6.3z"/><path d="M9.6 9.6l4.8 4.8M14.4 9.6l-4.8 4.8"/>',
-    bars: '<path d="M4 20V11M9.5 20V6M15 20v-6M20.5 20V9"/>',
-    keyspace: '<path d="M4 6h4M10 6h4M16 6h4M4 12h4M10 12h4M16 12h4M4 18h4M10 18h4M16 18h4"/>',
-    slash: '<path d="M12 3.5l7 2.8v5.6c0 4.4-2.9 7.4-7 8.9-4.1-1.5-7-4.5-7-8.9V6.3z"/><path d="M8 16L16 8"/>'
+    shift: '<path d="M4 12h11M9.6 7.6L15 12l-5.4 4.4"/><path d="M19.5 7.5v9"/>',
+    pair: '<rect x="3.6" y="3.6" width="7" height="7" rx="1.5"/><rect x="13.4" y="13.4" width="7" height="7" rx="1.5"/><path d="M13.4 7.1h4.2M7.1 13.4v4.2"/>',
+    matrix: '<path d="M8.6 4H5v16h3.6M15.4 4H19v16h-3.6"/><path d="M10.2 9.4h3.6M10.2 12h3.6M10.2 14.6h3.6"/>',
+    cycle: '<path d="M19.4 12a7.4 7.4 0 0 1-12.6 5.3"/><path d="M4.6 12a7.4 7.4 0 0 1 12.6-5.3"/><path d="M17.1 3.4v3.6h-3.6M6.9 20.6v-3.6h3.6"/>',
+    grid: '<rect x="4" y="4" width="6.6" height="6.6" rx="1.2"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.2"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.2"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.2"/>',
+    key: '<circle cx="15.7" cy="8.3" r="3.4"/><path d="M13.3 10.7L4.2 19.8v.8h1.2v-1.5h1.5v-1.5h1.5v-1.5h1.6l2-2"/>',
+    hash: '<path d="M9.7 4L7.7 20M16.3 4l-2 16M4.6 9.2h15M3.5 14.8h15"/>',
+    shieldX: '<path d="M12 3.4l7 2.7v5.6c0 4.4-2.9 7.4-7 8.9-4.1-1.5-7-4.5-7-8.9V6.1z"/><path d="M9.8 9.8l4.4 4.4M14.2 9.8l-4.4 4.4"/>',
+    bars: '<path d="M4.6 20v-5.6M9.8 20V9.2M14.9 20v-8.4M20 20V5.4"/>',
+    dots: '<path d="M6 6.2h.01M12 6.2h.01M18 6.2h.01M6 12h.01M12 12h.01M18 12h.01M6 17.8h.01M12 17.8h.01M18 17.8h.01"/>',
+    slash: '<path d="M12 3.4l7 2.7v5.6c0 4.4-2.9 7.4-7 8.9-4.1-1.5-7-4.5-7-8.9V6.1z"/><path d="M8.3 15.7l7.4-7.4"/>'
   };
 
   function icon(name) {
     return UI.el('span', { class: 'ico', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
-      'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       (ICON[name] || ICON.shift) + '</svg>' });
   }
 
@@ -538,7 +526,7 @@
   };
   var HOME_ICON = {
     caesar: 'shift', playfair: 'pair', hill: 'matrix',
-    des: 'swap', aes: 'grid', rsa: 'key', hash: 'hash'
+    des: 'cycle', aes: 'grid', rsa: 'key', hash: 'hash'
   };
 
   var ATTACKS = [
@@ -546,7 +534,7 @@
     { name: 'تحليل التكرار', icon: 'bars' },
     { name: 'مفتاح Hill', icon: 'matrix' },
     { name: 'RSA صغير', icon: 'key' },
-    { name: 'مساحة المفاتيح', icon: 'keyspace' },
+    { name: 'مساحة المفاتيح', icon: 'dots' },
     { name: 'Hashing', icon: 'hash' }
   ];
 

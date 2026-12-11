@@ -5,22 +5,23 @@
    ============================================================ */
 
 :root {
-  --bg: #07161a;
-  --bg-deep: #051013;
-  --card: #0b1f22;
-  --card-2: #0f272b;
-  --well: #081a1d;
-  --ink: #e9f4f0;
-  --ink-2: #c3d6d1;
-  --muted: #8ba5a1;
-  --faint: #68827f;
-  --line: rgba(120, 220, 190, 0.13);
-  --line-2: rgba(120, 220, 190, 0.24);
-  --accent: #3cd6a8;
-  --accent-ink: #04241b;
+  --bg: #06110f;
+  --bg-deep: #040c0b;
+  --card: #0a1e1b;
+  --card-2: #0e2823;
+  --well: #071613;
+  --ink: #e9f6f1;
+  --ink-2: #c6d9d2;
+  --muted: #8fa8a1;
+  --faint: #6d857f;
+  --line: rgba(126, 224, 186, 0.14);
+  --line-2: rgba(126, 224, 186, 0.26);
+  --accent: #45e6a0;
+  --accent-ink: #03251a;
+  --lime: #b6f06a;
   --blue: #6fd2e8;
   --warn: #e9c4a4;
-  --glow: rgba(60, 214, 168, 0.26);
+  --glow: rgba(69, 230, 160, 0.30);
   --ease: cubic-bezier(.22, .61, .36, 1);
   --mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   --sans: "Cairo", "Segoe UI", Tahoma, sans-serif;
@@ -38,6 +39,27 @@ body {
   font-size: 16px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+}
+
+/* a faint technical grid and one slow green wash:
+   the page reads as alive, and nothing competes with the text */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(69, 230, 160, .06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(69, 230, 160, .06) 1px, transparent 1px);
+  background-size: 62px 62px;
+  -webkit-mask-image: radial-gradient(120% 85% at 50% 0%, #000 8%, transparent 76%);
+  mask-image: radial-gradient(120% 85% at 50% 0%, #000 8%, transparent 76%);
+}
+body::after {
+  content: ""; position: fixed; inset: -25% -15%; z-index: 0; pointer-events: none;
+  background: radial-gradient(38% 38% at 50% 20%, rgba(69, 230, 160, .14), transparent 72%);
+  animation: washDrift 38s ease-in-out infinite alternate;
+}
+@keyframes washDrift {
+  from { transform: translate3d(-3%, -1%, 0) scale(1); }
+  to { transform: translate3d(3%, 2%, 0) scale(1.07); }
 }
 
 a { color: var(--accent); text-decoration: none; }
@@ -172,8 +194,8 @@ input.mono, textarea.mono { font-family: var(--mono); font-size: 14.5px; directi
 
 button.btn, a.btn {
   font-family: var(--sans); font-size: 15.5px; font-weight: 500;
-  border-radius: 8px; border: 1px solid var(--accent);
-  background: var(--accent); color: var(--accent-ink);
+  border-radius: 9px; border: 1px solid var(--accent);
+  background: linear-gradient(180deg, #52eda9, #35d092); color: var(--accent-ink);
   padding: 9px 22px; cursor: pointer; line-height: 1.65;
 }
 button.btn:hover, a.btn:hover { filter: brightness(1.06); text-decoration: none; }
@@ -439,7 +461,7 @@ h1.title .en { font-size: 13px; font-weight: 400; color: var(--muted); margin-to
 .algo-row:hover .chev { color: var(--accent); }
 
 /* the background layer sits behind a near-black page */
-#bg-live { opacity: .55; }
+#bg-live { opacity: 1; }
 
 
 /* ---------- live gestures: quiet motion on hover, focus and route change ----------
@@ -522,14 +544,14 @@ main > * { animation: pageIn .3s var(--ease) both; }
 .logo .mark circle { fill: none; stroke: currentColor; }
 .logo .rings circle { stroke-opacity: .28; stroke-width: .9; stroke-dasharray: 2 5; }
 .logo .rings.rev circle { stroke-opacity: .5; stroke-dasharray: 17 46; }
-.logo .shield { fill: rgba(60, 214, 168, .09); stroke: var(--accent); stroke-width: 1.5; stroke-linejoin: round; }
+.logo .shield { fill: rgba(69, 230, 160, .09); stroke: var(--accent); stroke-width: 1.5; stroke-linejoin: round; }
 .logo .key { fill: var(--accent); stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; }
 .logo .rings { transform-box: fill-box; transform-origin: center; animation: logoSpin 26s linear infinite; }
 .logo .rings.rev { animation: logoSpinRev 40s linear infinite; }
 .logo .word { display: flex; flex-direction: column; line-height: 1.15; }
 .logo .word b { font-size: 16.5px; font-weight: 700; letter-spacing: .01em; color: var(--ink); }
 .logo .word span { font-size: 11.5px; color: var(--faint); }
-.logo:hover .mark { filter: drop-shadow(0 0 7px rgba(60, 214, 168, .45)); }
+.logo:hover .mark { filter: drop-shadow(0 0 7px rgba(69, 230, 160, .45)); }
 @keyframes logoSpin { to { transform: rotate(360deg); } }
 @keyframes logoSpinRev { to { transform: rotate(-360deg); } }
 
@@ -539,7 +561,7 @@ main > * { animation: pageIn .3s var(--ease) both; }
 .hero-glow {
   position: absolute; inset: -90px -14% auto -14%; height: 460px; z-index: 0; pointer-events: none;
   background:
-    radial-gradient(44% 58% at 50% 40%, var(--glow), rgba(60, 214, 168, .08) 46%, transparent 74%),
+    radial-gradient(44% 58% at 50% 40%, var(--glow), rgba(69, 230, 160, .08) 46%, transparent 74%),
     radial-gradient(26% 34% at 70% 12%, rgba(111, 210, 232, .08), transparent 72%);
   animation: glowBreath 9s ease-in-out infinite;
 }
@@ -572,23 +594,31 @@ h1.hero-title { margin: 0 0 12px; font-size: 40px; font-weight: 700; letter-spac
 .sec-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
 .sec-row .sec-head { margin-bottom: 0; }
 .pcard {
-  display: block; padding: 17px 16px; border-radius: 12px; color: var(--ink);
-  background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .006));
+  display: block; padding: 18px 16px; border-radius: 14px; color: var(--ink);
+  background: linear-gradient(180deg, rgba(69, 230, 160, .05), rgba(255, 255, 255, .006) 60%), var(--card);
   border: 1px solid var(--line);
   transition: transform .22s var(--ease), border-color .22s var(--ease),
               box-shadow .3s var(--ease), background-color .22s var(--ease);
 }
 .pcard:hover, .pcard:focus-visible {
   transform: translateY(-2px); text-decoration: none;
-  border-color: rgba(60, 214, 168, .38);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, .38), 0 0 0 1px rgba(60, 214, 168, .1) inset;
+  border-color: rgba(69, 230, 160, .45);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .42), 0 0 0 1px rgba(69, 230, 160, .12) inset,
+              0 0 22px rgba(69, 230, 160, .1);
 }
 .pcard .ico {
-  width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
-  background: rgba(60, 214, 168, .1); color: var(--accent); margin-bottom: 12px;
-  border: 1px solid rgba(60, 214, 168, .18);
+  width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 26%, rgba(69, 230, 160, .26), rgba(69, 230, 160, .06) 72%);
+  color: var(--accent); margin-bottom: 13px;
+  border: 1px solid rgba(69, 230, 160, .22);
+  box-shadow: inset 0 0 12px rgba(69, 230, 160, .1);
+  transition: background .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
 }
-.pcard .ico svg { width: 18px; height: 18px; display: block; }
+.pcard:hover .ico, .pcard:focus-visible .ico {
+  border-color: rgba(69, 230, 160, .45);
+  box-shadow: inset 0 0 14px rgba(69, 230, 160, .2), 0 0 16px rgba(69, 230, 160, .16);
+}
+.pcard .ico svg { width: 19px; height: 19px; display: block; }
 .pcard h3 { margin: 0 0 3px; font-size: 16px; font-weight: 600; text-align: right; }
 html[dir="ltr"] .pcard h3 { text-align: left; }
 .pcard p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
@@ -605,11 +635,19 @@ html[dir="ltr"] .pcard h3 { text-align: left; }
 }
 @media (max-width: 560px) {
   .pcard-grid, .pcard-grid.mini, .pcard-grid.four { grid-template-columns: minmax(0, 1fr); }
+  .pcard {
+    display: grid; grid-template-columns: auto 1fr; column-gap: 13px; align-items: center;
+    padding: 13px 14px;
+  }
+  .pcard .ico { grid-row: span 2; margin: 0; align-self: center; }
+  .pcard h3 { grid-column: 2; margin: 0; }
+  .pcard p { grid-column: 2; }
+  .pcard-grid.mini .pcard { display: flex; }
   h1.hero-title { font-size: 30px; }
   .hero-sub { font-size: 15.5px; }
   .sec { padding: 32px 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .logo .rings, .hero-glow { animation: none !important; }
+  .logo .rings, .hero-glow, body::after { animation: none !important; }
 }

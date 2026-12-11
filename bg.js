@@ -1,7 +1,7 @@
 /* ============================================================
    CipherLab — the background layer
-   A slow drift of hex digits, barely visible, behind everything.
-   No libraries, no motion sickness: it stops for reduced motion.
+   A slow drift of hex digits over the grid, clear enough to see,
+   quiet enough to read over. It stops for reduced motion.
    ============================================================ */
 (function () {
   'use strict';
@@ -12,21 +12,22 @@
   var HEX = '0123456789ABCDEF';
   var COLS = [];
   var W = 0, H = 0;
-  var LINE = 18;
-  var TRAIL = 11;
+  var LINE = 19;
+  var TRAIL = 13;
 
   function resize() {
     W = cv.width = window.innerWidth;
     H = cv.height = window.innerHeight;
-    var step = 52;
+    var step = 48;
     COLS = [];
-    for (var x = step * 0.6; x < W; x += step) {
+    for (var x = step * 0.55; x < W; x += step) {
       COLS.push({
         x: x,
         y: Math.random() * H,
-        v: 7 + Math.random() * 7,
+        v: 8 + Math.random() * 8,
         seed: Math.floor(Math.random() * 4096),
-        phase: Math.random() * 6
+        phase: Math.random() * 6,
+        bright: 0.72 + Math.random() * 0.28
       });
     }
   }
@@ -38,16 +39,22 @@
 
   function draw(tick) {
     ctx.clearRect(0, 0, W, H);
-    ctx.font = '12px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = '13px ui-monospace, SFMono-Regular, Menlo, monospace';
     ctx.textAlign = 'left';
     for (var c = 0; c < COLS.length; c++) {
       var col = COLS[c];
       for (var i = 0; i < TRAIL; i++) {
         var y = col.y - i * LINE;
         if (y < -LINE || y > H + LINE) continue;
-        var a = 0.075 - i * 0.006;
-        if (a <= 0) continue;
-        ctx.fillStyle = 'rgba(92, 222, 184, ' + a.toFixed(3) + ')';
+        var a;
+        if (i === 0) {
+          a = 0.34 * col.bright;
+          ctx.fillStyle = 'rgba(150, 248, 206, ' + a.toFixed(3) + ')';
+        } else {
+          a = (0.17 - i * 0.011) * col.bright;
+          if (a <= 0.02) continue;
+          ctx.fillStyle = 'rgba(92, 222, 184, ' + a.toFixed(3) + ')';
+        }
         ctx.fillText(charAt(col, i, tick + Math.floor(col.phase)), col.x, y);
       }
     }
@@ -58,7 +65,7 @@
     if (!last) last = now;
     var dt = Math.min(80, now - last);
     last = now;
-    tick = Math.floor(now / 2600);
+    tick = Math.floor(now / 2400);
     for (var c = 0; c < COLS.length; c++) {
       var col = COLS[c];
       col.y += col.v * dt / 1000;

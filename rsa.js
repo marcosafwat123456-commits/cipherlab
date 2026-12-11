@@ -96,15 +96,15 @@
 
   function keySteps(key) {
     var steps = [];
-    steps.push(S.kv('المفتاح', [
-      ['p (أولي 1)', key.p.toString()],
-      ['q (أولي 2)', key.q.toString()],
-      ['n = p × q (المعامل)', key.n.toString() + '  (' + key.n.toString(2).length + ' بت)'],
-      ['φ(n) = (p−1)(q−1)', key.phi.toString()],
-      ['e (المفتاح العام)', key.e.toString()],
-      ['d = e⁻¹ mod φ(n) (المفتاح الخاص)', key.d.toString()],
-      ['تحقق: e × d mod φ', CL.bmod(key.e * key.d, key.phi).toString() + '  (لازم يساوي 1)']
-    ]));
+    var full = key.p !== undefined && key.q !== undefined && key.phi !== undefined;
+    var rows = [];
+    if (full) rows.push(['p (أولي 1)', key.p.toString()], ['q (أولي 2)', key.q.toString()]);
+    rows.push(['n = p × q (المعامل)', key.n.toString() + '  (' + key.n.toString(2).length + ' بت)']);
+    if (full) rows.push(['φ(n) = (p−1)(q−1)', key.phi.toString()]);
+    rows.push(['e (المفتاح العام)', key.e.toString()],
+              ['d = e⁻¹ mod φ(n) (المفتاح الخاص)', key.d.toString()]);
+    if (full) rows.push(['تحقق: e × d mod φ', CL.bmod(key.e * key.d, key.phi).toString() + '  (لازم يساوي 1)']);
+    steps.push(S.kv('المفتاح', rows));
     steps.push(S.text('ليه ده شغال',
       'نظرية أويلر: m^(φ(n)) ≡ 1 (mod n) لأي m أولي مع n. وبما إن e×d ≡ 1 (mod φ)، يبقى (m^e)^d = m^(1+kφ) ≡ m. ' +
       'اللي بيخلي المفتاح العام آمن إنك تعرف n وe بس، وتفك محتاج p وq، وتحليل n (Factorization) مش عملية سهلة لما n كبير.'));

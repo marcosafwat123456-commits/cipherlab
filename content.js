@@ -16,7 +16,6 @@ window.CONTENT = {
       comparison: 'المقارنة',
       attack: 'الهجوم والتحليل',
       architecture: 'البنية والتنفيذ',
-      discussion: 'شرح المناقشة',
       encrypt: 'تشفير',
       decrypt: 'فك التشفير',
       copy: 'نسخ',
@@ -33,7 +32,6 @@ window.CONTENT = {
       emptyOut: 'الخرج هيظهر هنا',
       errEmpty: 'اكتب نص الأول.',
       theory: 'كيف تعمل',
-      defend: 'في المناقشة',
       memorize: 'السطر اللي تحفظه',
       commonQ: 'أسئلة متوقعة',
       inputPanel: 'المدخلات',
@@ -72,7 +70,6 @@ window.CONTENT = {
       comparison: 'Comparison',
       attack: 'Attacks',
       architecture: 'How it is built',
-      discussion: 'Discussion guide',
       encrypt: 'Encrypt',
       decrypt: 'Decrypt',
       copy: 'Copy',
@@ -89,7 +86,6 @@ window.CONTENT = {
       emptyOut: 'Output appears here',
       errEmpty: 'Type some text first.',
       theory: 'How it works',
-      defend: 'In the discussion',
       memorize: 'The line to memorise',
       commonQ: 'Likely questions',
       inputPanel: 'Inputs',
@@ -129,7 +125,6 @@ window.CONTENT = {
       title: 'سبع خوارزميات تشفير، <span class="grad">مكشوفة من جوه</span>',
       sub: 'مش مجرد نماذج تشفير: كل خوارزمية بتشتغل قدامك خطوة بخطوة — الجولات، المصفوفات، المفاتيح الفرعية — ومعاها هجوم حقيقي يوضح ليه الشيفرات القديمة وقعت والحديثة صمدت.',
       ctaStart: 'ابدأ التجربة',
-      ctaDiscuss: 'شرح المناقشة',
       ctaArch: 'البنية والتنفيذ',
       stripTitle: 'نفس الكلمة بالسبع طرق',
       stats: [
@@ -143,27 +138,24 @@ window.CONTENT = {
         { h: 'كل خطوة ظاهرة', p: 'الجولات الستاشر في DES، مصفوفة الحالة في AES، حسابات RSA، جدول SHA-256 — كله معروض بأرقامه الحقيقية، مش رسم توضيحي.' },
         { h: 'هجوم حقيقي مش كلام', p: 'الموقع بيكسر شيفرة قيصر بالبحث الشامل، ويسترجع مفتاح Hill من زوج معروف، ويحلل معامل RSA الصغير لـ p وq. الهجوم شغال فعلاً في المتصفح.' },
         { h: 'مقارنة عملية', p: 'نفس النص بيتشفّر بالسبع خوارزميات في نفس الصفحة، مع قياس الوقت وحجم الخرج ومستوى القوة — كل رقم مقاس مش منقول.' },
-        { h: 'جاهز للمناقشة', p: 'لكل خوارزمية سطر واحد تحفظه وثلاثة أسئلة متوقعة بإجاباتها، وصفحة كاملة للأسئلة العامة وأسلوب تقسيم الشغل على الفريق.' }
+        { h: 'كل رقم محسوب', p: 'زمن التشفير وحجم الخرج ومساحة المفاتيح — كل رقم في المقارنة بيتحسب في المتصفح في اللحظة اللي بتفتح فيها الصفحة.' }
       ],
       algosTitle: 'الخوارزميات',
       algosSub: 'اضغط على أي خوارزمية تشوفها شغالة وتفهمها من الصفر.',
       techTitle: 'البناء',
-      tech: 'HTML و CSS و JavaScript خالص. مفيش React ولا مكتبة تشفير جاهزة، ومفيش اتصال بالإنترنت وقت التشغيل — الموقع بيفتح بالدبل كليك على أي جهاز، وده مهم وقت المناقشة.',
+      tech: 'HTML و CSS و JavaScript خالص. مفيش React ولا مكتبة تشفير جاهزة، ومفيش اتصال بالإنترنت وقت التشغيل — الموقع بيفتح بالدبل كليك على أي جهاز، وده مفيد وقت العرض.',
       teamTitle: 'الفريق',
       teamSub: 'تعديل الأسماء من ملف <code class="inline">js/content.js</code> — مصفوفة TEAM.',
       team: ['Salma mahmoud mohamed — 4241364', 'زينب ياسر عبد الصادق — 4241612', 'منصور خالد منصور — 4241095', 'سما وليد محمد — 4241618', 'Marco Safwat'],
-      teamRoles: ['الخوارزميات الكلاسيكية', 'DES و AES', 'RSA والرياضيات', 'الهاش والواجهة', 'المناقشة والتوثيق'],
-      ctaEndTitle: 'جاهز للمناقشة؟',
-      ctaEndSub: 'صفحة شرح المناقشة فيها كل اللي محتاجه: أسئلة عامة، سطر لكل خوارزمية، وتقسيم الشغل على الفريق.'
+      teamRoles: ['الخوارزميات الكلاسيكية', 'DES و AES', 'RSA والرياضيات', 'الهاش والواجهة', 'التوثيق'],
     },
     en: {
       simpleTitle: 'Crypto Lab',
-      simpleSub: 'Seven ciphers. Pick one below, type your text and see the result straight away. Every page also carries the steps, the explanation and the discussion questions if you want the depth.',
+      simpleSub: 'Seven ciphers. Pick one below, type your text and see the result straight away. Every page also carries the steps and the explanation if you want the depth.',
       eyebrow: 'Computer Security & Cryptography project — 15 marks',
       title: 'Seven ciphers, <span class="grad">opened up from the inside</span>',
       sub: 'Not seven forms that print output: every algorithm runs in front of you step by step — rounds, matrices, subkeys — and each one comes with a real attack that shows why the old ciphers fell and the modern ones held.',
       ctaStart: 'Start exploring',
-      ctaDiscuss: 'Discussion guide',
       ctaArch: 'How it is built',
       stripTitle: 'The same word, seven ways',
       stats: [
@@ -177,18 +169,16 @@ window.CONTENT = {
         { h: 'Every step is visible', p: "DES's sixteen rounds, AES's state matrix, RSA's key arithmetic, the SHA-256 schedule — shown with the real numbers, not an illustration." },
         { h: 'Attacks that actually run', p: 'The site brute-forces Caesar, recovers a Hill key from one known pair, and factors a small RSA modulus into p and q. All of it runs in the browser.' },
         { h: 'A measured comparison', p: 'The same plaintext encrypted seven ways on one page, with timing, output size and strength — every number measured live, not quoted.' },
-        { h: 'Ready to defend', p: 'Each algorithm comes with one line to memorise and three likely questions with answers, plus a page of general questions and a way to split the work across the team.' }
+        { h: 'Every number is computed', p: 'Timing, output size and key space: each figure on the comparison page is measured in the browser the moment you open it.' }
       ],
       algosTitle: 'The algorithms',
       algosSub: 'Open any algorithm to run it and understand it from zero.',
       techTitle: 'Built with',
-      tech: 'Plain HTML, CSS and JavaScript. No React, no ready-made crypto library, and no network connection at runtime — the site opens by double-clicking a file on any machine, which matters during the discussion.',
+      tech: 'Plain HTML, CSS and JavaScript. No React, no ready-made crypto library, and no network connection at runtime — the site opens by double-clicking a file on any machine, which matters when you present it.',
       teamTitle: 'The team',
       teamSub: 'Edit names in <code class="inline">js/content.js</code> — the TEAM array.',
       team: ['Salma mahmoud mohamed — 4241364', 'زينب ياسر عبد الصادق — 4241612', 'منصور خالد منصور — 4241095', 'سما وليد محمد — 4241618', 'Marco Safwat'],
-      teamRoles: ['Classical ciphers', 'DES and AES', 'RSA and the maths', 'Hashing and interface', 'Discussion and docs'],
-      ctaEndTitle: 'Ready for the discussion?',
-      ctaEndSub: 'The discussion page has everything: general questions, one line per algorithm, and a team split.'
+      teamRoles: ['Classical ciphers', 'DES and AES', 'RSA and the maths', 'Hashing and interface', 'Documentation'],
     }
   },
 
@@ -357,7 +347,7 @@ window.CONTENT = {
       stackTitle: 'المكدس',
       stack: [
         { h: 'HTML5 + CSS3', p: 'واجهة واحدة، ثيمين (غامق للعرض وفاتح للبروجيكتور)، واتجاهين RTL/LTR بنفس التخطيط.' },
-        { h: 'JavaScript خالص (ES5-safe)', p: 'مفيش React ولا Webpack ولا حتى Web Crypto. عشان نقدر نشرح كل سطر في المناقشة، ولأن الـ Web Crypto بيخفي التنفيذ جوه المتصفح.' },
+        { h: 'JavaScript خالص (ES5-safe)', p: 'مفيش React ولا Webpack ولا حتى Web Crypto. عشان نقدر نشرح كل سطر بصوت عالي، ولأن الـ Web Crypto بيخفي التنفيذ جوه المتصفح.' },
         { h: 'صفر اعتماد خارجي', p: 'مفيش CDN ولا خطوط أونلاين ولا API. الموقع بيفتح من الفولدر مباشرة بالدبل كليك، وبيشتغل بدون إنترنت.' },
         { h: 'اختبارات ضد المواصفات', p: 'ملف tests/vectors.js بيتشغّل بـ Node ويقارن الخرج بـ Test Vectors من NIST وWikipedia.' }
       ],
@@ -384,7 +374,7 @@ window.CONTENT = {
       add: [
         'اكتب الملف في <code class="inline">js/algos/</code> وصدّر الدالة بنفس الشكل: بترجع <code class="inline">{ output, steps }</code>.',
         'ضيف الـ script في <code class="inline">index.html</code> قبل <code class="inline">app.js</code>.',
-        'ضيف التعريف (الاسم، الشرح، أسئلة المناقشة) في <code class="inline">js/algos.js</code>.',
+        'ضيف التعريف (الاسم، الشرح، النظرية) في <code class="inline">js/algos.js</code>.',
         'ضيف Test Vector في <code class="inline">tests/vectors.js</code> وشغّل الاختبارات.'
       ]
     },
@@ -395,7 +385,7 @@ window.CONTENT = {
       stackTitle: 'The stack',
       stack: [
         { h: 'HTML5 + CSS3', p: 'One interface, two themes (dark for demo, light for the projector), and both text directions with the same layout.' },
-        { h: 'Plain JavaScript', p: 'No React, no bundler, not even Web Crypto — so every line can be explained in the discussion, and so the implementation is not hidden inside the browser.' },
+        { h: 'Plain JavaScript', p: 'No React, no bundler, not even Web Crypto — so every line can be explained out loud, and so the implementation is not hidden inside the browser.' },
         { h: 'Zero external dependencies', p: 'No CDN, no web fonts, no API. The site opens by double-clicking the file and works offline.' },
         { h: 'Tested against the specs', p: 'tests/vectors.js runs in Node and compares output with NIST and Wikipedia test vectors.' }
       ],
@@ -422,95 +412,12 @@ window.CONTENT = {
       add: [
         'Write the file in <code class="inline">js/algos/</code> exporting the same shape: it returns <code class="inline">{ output, steps }</code>.',
         'Add the script tag in <code class="inline">index.html</code> before <code class="inline">app.js</code>.',
-        'Add its metadata (name, explanation, discussion questions) in <code class="inline">js/algos.js</code>.',
+        'Add its metadata (name, explanation, theory) in <code class="inline">js/algos.js</code>.',
         'Add a test vector in <code class="inline">tests/vectors.js</code> and run the tests.'
       ]
     }
   },
 
-  /* ---------------- discussion ---------------- */
-  discussion: {
-    ar: {
-      title: 'شرح المناقشة',
-      arName: 'كل اللي هتحتاجه في المناقشة',
-      lede: '',
-      generalTitle: 'أسئلة عامة لازم تعرفها',
-      general: [
-        { q: 'إيه الفرق بين Confusion و Diffusion؟', a: 'Confusion = العلاقة بين المفتاح والنص المشفّر تبقى معقدة (بنستخدم Substitution). Diffusion = تغيير حرف واحد في النص يغيّر حروف كتير في الخرج (بنستخدم Permutation/ShiftRows/MixColumns). شانون هو اللي حددهم، وكل خوارزمية حديثة بتحققهم.' },
-        { q: 'ليه بنستخدم تشفير متماثل وغير متماثل مع بعض؟', a: 'المتماثل (AES) سريع جداً لكن مشكلته توزيع المفتاح. غير المتماثل (RSA) بيحل مشكلة التوزيع لكنه بطيء جداً. الحل: بنشفّر البيانات بـ AES، ونشفّر مفتاح AES بـ RSA — ده اسمه Hybrid Encryption وده اللي بيحصل في HTTPS.' },
-        { q: 'الهاش تشفير؟', a: 'لأ. التشفير عملية قابلة للعكس بمفتاح، والهاش دالة في اتجاه واحد: مفيش مفتاح ومفيش رجوع. بنستخدمه للتأكد من سلامة البيانات وكلمات السر والتوقيعات، مش لإخفاء محتوى.' },
-        { q: 'إيه ECB وليه مش مستخدم في الواقع؟', a: 'ECB بيشفّر كل بلوك لوحده بنفس المفتاح، فالبلوكات المتطابقة بتطلع متطابقة (زي صورة البطريق الشهيرة). الحل CBC (بيخلط البلوك السابق) أو GCM (بيخلط عداد + بيعمل authentication).' },
-        { q: 'ليه AES حل محل DES؟', a: 'DES مفتاحه 56 بت بس، فالبحث الشامل بقى ممكن (Deep Crack كسرها في 56 ساعة سنة 1998). AES بلوك 128 ومفتاح 128 على الأقل وتصميم أحدث، ومساحة مفاتيحه 2^128.' },
-        { q: 'إيه الفرق بين التشفير والتوقيع الرقمي؟', a: 'التشفير بيخفي المحتوى عن غير المصرح لهم. التوقيع بيثبت إن المحتوى جاي من مين ومش اتغير: بنعمل hash للرسالة، ونشفّره بالمفتاح الخاص، وأي حد يتحقق بالمفتاح العام.' }
-      ],
-      perAlgoTitle: 'سطر واحد لكل خوارزمية',
-      perAlgoSub: 'لو مش فاضي غير لدقيقة قبل الدخول، احفظ دول.',
-      teamTitle: 'تقسيم الشغل على الفريق',
-      teamSub: 'الفرق من 3 لـ 5 أفراد. التقسيم ده بيخلي كل واحد عنده جزء يشرحه ويجاوب عليه، وكل الأجزاء متكاملة.',
-      teamRoles: [
-        { h: '1) الخوارزميات الكلاسيكية (قيصر + Playfair)', p: 'يشرح فكرة الاستبدال، وليه التكرار بيكسرها. أسئلته المتوقعة: ليه Playfair أقوى؟ إيه الحشو X؟' },
-        { h: '2) Hill + الرياضيات', p: 'المصفوفات والمعكوس mod 26 والـ diffusion. أقوى نقطة عنده: هجوم known-plaintext اللي بيرجع المفتاح.' },
-        { h: '3) DES', p: 'شبكة Feistel، الجولات، صناديق S، وليه 56 بت مش كفاية.' },
-        { h: '4) AES', p: 'المصفوفة State، الخطوات الأربعة، توسيع المفتاح، ومقارنة مع DES.' },
-        { h: '5) RSA + الهاش', p: 'توليد المفتاح، أويلر، مسألة التحليل، والفرق بين الهاش والتشفير.' }
-      ],
-      demoTitle: 'خطة العرض (5 دقايق)',
-      demo: [
-        'افتح بالرئيسية: سبع خوارزميات كلها شغالة، ومفيش مكتبة خارجية (30 ثانية).',
-        'قيصر: شفّر كلمة، بعدين افتح صفحة الهجوم واكسرها قدامه (دقيقة).',
-        'Playfair: ورّي الرسمتين — التوزيع اتسطح (دقيقة).',
-        'AES: شغّل نص وافتح خطوات الجولة، وورّي مصفوفة الحالة بتتغير (دقيقة).',
-        'RSA: ولّد مفتاح، بعدين افتح التحليل واكسر مفتاح صغير (دقيقة).',
-        'اقفل بالمقارنة: نفس النص بالسبع طرق، والأرقام مقاسة (30 ثانية).'
-      ],
-      tipsTitle: 'لو حصلت مشكلة',
-      tips: [
-        'الموقع شغال أوفلاين: نزّل الفولدر على اللابتوب وافتح index.html — مش محتاج نت.',
-        'البروجيكتور بيوضّح الثيم الفاتح أكتر: الزرار في الشريط فوق.',
-        'لو سأل عن رقم مش متأكد منه، قول "الرقم ده مقاس في الموقع" وافتح الصفحة بدل ما تخمّن.'
-      ]
-    },
-    en: {
-      title: 'Discussion guide',
-      arName: 'Everything for the discussion',
-      lede: 'This page is not part of the demo, it is a prep sheet. Every question here is one the doctor may ask, with the answer written the way you would say it.',
-      generalTitle: 'General questions you must know',
-      general: [
-        { q: 'What is the difference between confusion and diffusion?', a: 'Confusion makes the relation between key and ciphertext complex (substitution). Diffusion makes one plaintext symbol affect many ciphertext symbols (permutation, ShiftRows, MixColumns). Shannon defined both, and every modern cipher achieves them.' },
-        { q: 'Why combine symmetric and asymmetric encryption?', a: 'Symmetric (AES) is very fast but has a key distribution problem. Asymmetric (RSA) solves distribution but is very slow. So we encrypt the data with AES and the AES key with RSA — hybrid encryption, exactly what HTTPS does.' },
-        { q: 'Is hashing encryption?', a: 'No. Encryption is reversible with a key; a hash is one-way with no key and no way back. It is used for integrity, passwords and signatures, not for hiding content.' },
-        { q: 'What is ECB and why is it avoided?', a: 'ECB encrypts each block independently with the same key, so identical blocks produce identical output (the famous penguin image). Use CBC, which chains blocks, or GCM, which also authenticates.' },
-        { q: 'Why did AES replace DES?', a: 'DES has a 56-bit key, which made exhaustive search practical (Deep Crack in 56 hours in 1998). AES has a 128-bit block, at least a 128-bit key, a newer design and a 2^128 key space.' },
-        { q: 'Encryption versus a digital signature?', a: 'Encryption hides content from unauthorised readers. A signature proves who sent it and that it was not changed: hash the message, encrypt the hash with the private key, anyone verifies with the public key.' }
-      ],
-      perAlgoTitle: 'One line per algorithm',
-      perAlgoSub: 'If you only have a minute before going in, memorise these.',
-      teamTitle: 'Splitting the work',
-      teamSub: 'Teams are 3 to 5. This split gives each person a part to explain and defend, and the parts fit together.',
-      teamRoles: [
-        { h: '1) Classical ciphers (Caesar + Playfair)', p: 'Explains substitution and why frequency breaks it. Likely questions: why is Playfair stronger, what is the X filler?' },
-        { h: '2) Hill + the maths', p: 'Matrices, the mod 26 inverse, diffusion. Strongest point: the known-plaintext attack that recovers the key.' },
-        { h: '3) DES', p: 'The Feistel network, the rounds, the S-boxes, and why 56 bits is not enough.' },
-        { h: '4) AES', p: 'The state matrix, the four steps, key expansion, and the comparison with DES.' },
-        { h: '5) RSA + hashing', p: 'Key generation, Euler, the factoring problem, and hashing versus encryption.' }
-      ],
-      demoTitle: 'A five-minute demo plan',
-      demo: [
-        'Open the home page: seven working algorithms, zero external libraries (30s).',
-        'Caesar: encrypt a word, then open the attack page and break it live (1 min).',
-        'Playfair: show the two charts — the distribution flattens (1 min).',
-        'AES: run a text and open the round trace, show the state matrix changing (1 min).',
-        'RSA: generate a key, then open the factoring demo and break a small one (1 min).',
-        'Close with the comparison: one plaintext, seven algorithms, measured numbers (30s).'
-      ],
-      tipsTitle: 'If something goes wrong',
-      tips: [
-        'The site works offline: copy the folder to the laptop and open index.html — no network needed.',
-        'Projectors wash the colours out: open the site full screen and raise the projector brightness before you start.',
-        'If you are asked a number you are not sure about, say "that number is measured on the site" and open the page instead of guessing.'
-      ]
-    }
-  }
 };
 
 /* team names live here so they are easy to edit before submission */
@@ -519,5 +426,5 @@ window.TEAM = [
   { name: 'زينب ياسر عبد الصادق', number: '4241612', role: 'DES and AES' },
   { name: 'منصور خالد منصور', number: '4241095', role: 'RSA and the maths' },
   { name: 'سما وليد محمد', number: '4241618', role: 'Hashing and interface' },
-  { name: 'Marco Safwat', number: '', role: 'Discussion and documentation' }
+  { name: 'Marco Safwat', number: '', role: 'Documentation and interface' }
 ];
