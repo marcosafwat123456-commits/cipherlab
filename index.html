@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CipherLab — معمل تشفير تفاعلي: Caesar, Playfair, Hill, DES, RSA, AES و SHA-256 خطوة بخطوة مع هجمات حقيقية ومقارنة عملية.">
+<title>CipherLab — معمل التشفير | Computer Security &amp; Cryptography</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1220'/%3E%3Cpath d='M16 7l7 3v6c0 4.4-3 8.2-7 9.4-4-1.2-7-5-7-9.4V10l7-3z' fill='%2322d3ee'/%3E%3Ccircle cx='16' cy='15' r='2.4' fill='%230b1220'/%3E%3Crect x='15' y='16' width='2' height='5' rx='1' fill='%230b1220'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#/home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2l8 3.5V11c0 5-3.4 9.3-8 10.5C7.4 20.3 4 16 4 11V5.5L12 2z"/>
+        <circle cx="12" cy="10.5" r="2.2"/>
+        <path d="M12 12.7V16"/>
+      </svg>
+    </span>
+    <span class="brand-text">
+      <strong>CipherLab</strong>
+      <small id="brand-sub">معمل التشفير</small>
+    </span>
+  </a>
+  <nav class="topnav" id="topnav" aria-label="Main"></nav>
+  <div class="topbar-actions">
+    <button class="btn ghost small" id="theme-toggle" type="button" title="Theme">☀</button>
+    <button class="btn ghost small" id="lang-toggle" type="button" title="Language">EN</button>
+    <button class="btn ghost small only-mobile" id="menu-toggle" type="button" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Sections"></aside>
+  <main id="main"></main>
+</div>
+
+<footer class="footer">
+  <div id="footer-note"></div>
+  <div id="footer-meta"></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="core.js"></script>
+<script src="caesar.js"></script>
+<script src="playfair.js"></script>
+<script src="hill.js"></script>
+<script src="des.js"></script>
+<script src="aes.js"></script>
+<script src="rsa.js"></script>
+<script src="hashing.js"></script>
+<script src="content.js"></script>
+<script src="algos.js"></script>
+<script src="ui.js"></script>
+<script src="pages.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
