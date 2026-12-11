@@ -209,7 +209,7 @@ window.CONTENT = {
     en: {
       title: 'Comparison',
       arName: 'One plaintext, seven algorithms',
-      lede: 'The same plaintext encrypted seven ways at once, with timing and output size. Every number is measured in the browser right now — nothing quoted from a book.',
+      lede: 'Type any text and watch it encrypted seven ways at once.',
       inputLabel: 'Plaintext to encrypt',
       run: 'Run the comparison',
       tableAlgo: 'Algorithm',
