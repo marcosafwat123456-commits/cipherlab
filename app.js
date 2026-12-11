@@ -590,7 +590,6 @@
     return UI.el('div', { class: 'home' }, [
       UI.el('section', { class: 'hero' }, [
         UI.el('div', { class: 'hero-glow', 'aria-hidden': 'true' }),
-        UI.el('p', { class: 'kicker', text: 'Computer Security and Cryptography' }),
         UI.el('h1', { class: 'hero-title', text: h.title }),
         UI.el('div', { class: 'hero-actions' }, [
           UI.el('a', { class: 'btn primary', href: '#/caesar', text: h.start }),
