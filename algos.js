@@ -116,7 +116,7 @@ window.ALGOS = [
     statusLabel: { ar: 'مكسورة', en: 'Broken' },
     keyspace: { ar: '26⁴ لمصفوفة 2×2', en: '26⁴ for a 2×2 key' },
     lede: {
-      ar: 'الحروف تتحول لأرقام وتتضرب في مصفوفة mod 26.',
+      ar: 'حروف تتحول لأرقام وتتضرب في مصفوفة.',
       en: 'Letters become numbers and get multiplied by a matrix mod 26.'
     },
     tags: {
@@ -167,7 +167,7 @@ window.ALGOS = [
     statusLabel: { ar: 'اتكسرت 1998', en: 'Broken 1998' },
     keyspace: { ar: '2⁵⁶', en: '2⁵⁶' },
     lede: {
-      ar: 'شبكة Feistel بـ16 جولة ومفتاح 56 بت.',
+      ar: 'شبكة Feistel بـ16 جولة.',
       en: 'Sixteen Feistel rounds on 64-bit blocks with a 56-bit key.'
     },
     tags: {
@@ -269,7 +269,7 @@ window.ALGOS = [
     statusLabel: { ar: 'آمنة', en: 'Secure' },
     keyspace: { ar: '2¹²⁸ / 2²⁵⁶', en: '2¹²⁸ / 2²⁵⁶' },
     lede: {
-      ar: 'بلوك 128 بت، 10 جولات، ومفتاح 128 بت.',
+      ar: 'بلوك 128 بت و10 جولات.',
       en: '128-bit blocks, four steps per round, ten rounds for a 128-bit key.'
     },
     tags: {
@@ -320,7 +320,7 @@ window.ALGOS = [
     statusLabel: { ar: 'آمنة', en: 'Secure' },
     keyspace: { ar: 'مفيش مفتاح', en: 'No key' },
     lede: {
-      ar: 'اتجاه واحد: أي نص يطلع بصمة 256 بت.',
+      ar: 'أي نص يطلع بصمة 256 بت.',
       en: 'One-way: any input becomes a fixed 256-bit fingerprint.'
     },
     tags: {
