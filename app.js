@@ -7,6 +7,25 @@
 
   var state = { lang: 'ar', theme: 'dark', route: 'home', timers: [] };
 
+  /* Arabic frame, English substance (Marco, 11 Dec): the chrome stays Arabic,
+     every piece of course material reads in English. */
+  (function contentLang() {
+    ['comparison', 'attack', 'architecture', 'discussion'].forEach(function (s) {
+      var sec = C[s];
+      if (!sec || !sec.ar || !sec.en) return;
+      Object.keys(sec.en).forEach(function (k) {
+        if (k === 'title') return;
+        sec.ar[k] = sec.en[k];
+      });
+    });
+    A.forEach(function (a) {
+      ['type', 'keyspace', 'statusLabel', 'lede', 'tags', 'theory', 'defence', 'memorize']
+        .forEach(function (k) {
+          if (a[k] && typeof a[k] === 'object' && a[k].en !== undefined) a[k].ar = a[k].en;
+        });
+    });
+  })();
+
   function t(k) { var d = C.ui[state.lang]; return (d && d[k] !== undefined) ? d[k] : k; }
   function L(o) {
     if (o === null || o === undefined) return '';
@@ -174,8 +193,8 @@
     var ar = state.lang === 'ar';
 
     var rail = UI.el('aside', { class: 'rail' }, [
-      UI.el('h1', { text: algo.ar }),
-      UI.el('div', { class: 'en', text: algo.name }),
+      UI.el('h1', { text: algo.name }),
+      UI.el('div', { class: 'en', text: algo.type.en }),
       UI.el('p', { class: 'desc', text: L(algo.lede) }),
       UI.el('dl', { class: 'meta' }, [
         UI.el('dt', { text: ar ? 'النوع' : 'Type' }),
@@ -511,8 +530,7 @@
     return UI.el('a', { class: 'algo-card', href: '#/' + a.id }, [
       UI.el('div', { class: 'top' }, [
         UI.el('span', { class: 'num', text: a.num }),
-        UI.el('span', { class: 'name', text: a.ar }),
-        UI.el('span', { class: 'en', text: a.name })
+        UI.el('span', { class: 'name', text: a.name })
       ]),
       UI.el('p', { class: 'desc', text: L(a.lede) }),
       UI.el('div', { class: 'sample', text: SAMPLES[a.id] || '' })

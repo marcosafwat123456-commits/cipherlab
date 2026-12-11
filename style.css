@@ -1,25 +1,25 @@
 /* ============================================================
    CipherLab — stylesheet v3
-   Mid-tone teal surface, ink text, mint accent, blue second hue.
+   Deep navy surface with a green cast, light green accent, blue second hue.
    IBM Plex Sans Arabic, self-hosted (fonts.css).
    ============================================================ */
 
 :root {
-  --bg: #2d4a47;
-  --bg-deep: #274340;
-  --card: #38564f;
-  --card-2: #3f5f58;
-  --well: #294440;
-  --ink: #f4f8f6;
-  --ink-2: #d6e5df;
-  --muted: #a9c3bc;
-  --faint: #8aa79f;
-  --line: rgba(244, 248, 246, 0.13);
-  --line-2: rgba(244, 248, 246, 0.24);
-  --accent: #a9e5c9;
-  --accent-ink: #1b3a33;
-  --blue: #a6cbe8;
-  --warn: #f0c1a6;
+  --bg: #0b1a20;
+  --bg-deep: #08151a;
+  --card: #122831;
+  --card-2: #17323c;
+  --well: #0a1e25;
+  --ink: #eef5f4;
+  --ink-2: #cfdedd;
+  --muted: #9cb3b2;
+  --faint: #7d9694;
+  --line: rgba(238, 245, 244, 0.12);
+  --line-2: rgba(238, 245, 244, 0.22);
+  --accent: #8fdcb2;
+  --accent-ink: #06231a;
+  --blue: #9dc3e6;
+  --warn: #e9c4a4;
   --mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   --sans: "Plex Arabic", "Segoe UI", Tahoma, sans-serif;
   --max: 1080px;
@@ -197,7 +197,7 @@ button.btn.tiny { font-size: 12.5px; padding: 3px 11px; border-radius: 6px; }
   font-family: var(--mono); font-size: 15px; line-height: 1.95;
   background: var(--well); border: 1px solid var(--line-2); border-radius: 8px;
   padding: 13px 15px; min-height: 50px; word-break: break-all;
-  direction: ltr; text-align: left; white-space: pre-wrap; color: #d9f4e8;
+  direction: ltr; text-align: left; white-space: pre-wrap; color: #d7f2e4;
 }
 .result .out.empty { color: var(--faint); font-family: var(--sans); direction: inherit; text-align: inherit; }
 .result .out.err { color: var(--warn); font-family: var(--sans); direction: inherit; text-align: inherit; }
@@ -341,3 +341,23 @@ footer.foot { border-top: 1px solid var(--line); background: var(--bg-deep); }
   .topbar, footer.foot, .actions, .toast, .rail { display: none !important; }
   body { background: #fff; color: #000; }
 }
+
+/* ---------- mixed-direction copy: Arabic chrome, English substance ---------- */
+/* Each block takes the direction of its own first strong character, so an
+   English paragraph inside the RTL page still starts on the left edge and
+   its punctuation stays put. */
+body, body * { unicode-bidi: plaintext; }
+
+/* page title: Arabic heading, English subtitle on its own line */
+h1.title .en {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.42em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+/* comparison table: let long English cells wrap instead of pushing the table out */
+table.tbl { width: 100%; table-layout: auto; }
+table.tbl th, table.tbl td { white-space: normal; overflow-wrap: anywhere; }

@@ -151,7 +151,7 @@ window.CONTENT = {
       tech: 'HTML و CSS و JavaScript خالص. مفيش React ولا مكتبة تشفير جاهزة، ومفيش اتصال بالإنترنت وقت التشغيل — الموقع بيفتح بالدبل كليك على أي جهاز، وده مهم وقت المناقشة.',
       teamTitle: 'الفريق',
       teamSub: 'تعديل الأسماء من ملف <code class="inline">js/content.js</code> — مصفوفة TEAM.',
-      team: ['اسم الطالب 1', 'اسم الطالب 2', 'اسم الطالب 3', 'اسم الطالب 4', 'اسم الطالب 5'],
+      team: ['Salma mahmoud mohamed — 4241364', 'زينب ياسر عبد الصادق — 4241612', 'منصور خالد منصور — 4241095', 'سما وليد محمد — 4241618', 'Marco Safwat'],
       teamRoles: ['الخوارزميات الكلاسيكية', 'DES و AES', 'RSA والرياضيات', 'الهاش والواجهة', 'المناقشة والتوثيق'],
       ctaEndTitle: 'جاهز للمناقشة؟',
       ctaEndSub: 'صفحة شرح المناقشة فيها كل اللي محتاجه: أسئلة عامة، سطر لكل خوارزمية، وتقسيم الشغل على الفريق.'
@@ -185,7 +185,7 @@ window.CONTENT = {
       tech: 'Plain HTML, CSS and JavaScript. No React, no ready-made crypto library, and no network connection at runtime — the site opens by double-clicking a file on any machine, which matters during the discussion.',
       teamTitle: 'The team',
       teamSub: 'Edit names in <code class="inline">js/content.js</code> — the TEAM array.',
-      team: ['Student name 1', 'Student name 2', 'Student name 3', 'Student name 4', 'Student name 5'],
+      team: ['Salma mahmoud mohamed — 4241364', 'زينب ياسر عبد الصادق — 4241612', 'منصور خالد منصور — 4241095', 'سما وليد محمد — 4241618', 'Marco Safwat'],
       teamRoles: ['Classical ciphers', 'DES and AES', 'RSA and the maths', 'Hashing and interface', 'Discussion and docs'],
       ctaEndTitle: 'Ready for the discussion?',
       ctaEndSub: 'The discussion page has everything: general questions, one line per algorithm, and a team split.'
@@ -506,7 +506,7 @@ window.CONTENT = {
       tipsTitle: 'If something goes wrong',
       tips: [
         'The site works offline: copy the folder to the laptop and open index.html — no network needed.',
-        'Projectors wash out dark themes: the light theme toggle is in the top bar.',
+        'Projectors wash the colours out: open the site full screen and raise the projector brightness before you start.',
         'If you are asked a number you are not sure about, say "that number is measured on the site" and open the page instead of guessing.'
       ]
     }
@@ -515,9 +515,9 @@ window.CONTENT = {
 
 /* team names live here so they are easy to edit before submission */
 window.TEAM = [
-  { name: 'اسم الطالب 1', role: 'الخوارزميات الكلاسيكية' },
-  { name: 'اسم الطالب 2', role: 'DES و AES' },
-  { name: 'اسم الطالب 3', role: 'RSA والرياضيات' },
-  { name: 'اسم الطالب 4', role: 'الهاش والواجهة' },
-  { name: 'اسم الطالب 5', role: 'المناقشة والتوثيق' }
+  { name: 'Salma mahmoud mohamed — 4241364', role: 'Classical ciphers' },
+  { name: 'زينب ياسر عبد الصادق — 4241612', role: 'DES and AES' },
+  { name: 'منصور خالد منصور — 4241095', role: 'RSA and the maths' },
+  { name: 'سما وليد محمد — 4241618', role: 'Hashing and interface' },
+  { name: 'Marco Safwat', role: 'Discussion and documentation' }
 ];

@@ -8,7 +8,7 @@ window.ALGOS = [
     num: '01',
     name: 'Caesar Cipher',
     ar: 'شيفرة قيصر',
-    era: '58 ق.م',
+    era: '58 BC',
     type: { ar: 'استبدال أحادي', en: 'Monoalphabetic substitution' },
     status: 'broken',
     statusLabel: { ar: 'مكسورة', en: 'Broken' },
